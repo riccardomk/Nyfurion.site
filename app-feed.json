@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-11-28T16:51:11Z",
+  "updatedAt": "2026-12-01T10:55:46Z",
   "notice": null,
   "game": {
     "kicker": {
@@ -260,6 +260,70 @@
     }
   ],
   "items": [
+    {
+      "id": "nyfurion-clash-1-12-12-dicembre-2026",
+      "image": "https://nyfurion.com/clash-icona.png?v=2",
+      "date": "2026-12-01T10:55:46Z",
+      "category": "gioco",
+      "tag": {
+        "en": "Update",
+        "it": "Aggiornamento",
+        "de": "Update"
+      },
+      "pinned": true,
+      "title": {
+        "en": "Nyfurion Clash 1.12.12 is out",
+        "it": "Nyfurion Clash 1.12.12 è online",
+        "de": "Nyfurion Clash 1.12.12 ist da"
+      },
+      "summary": {
+        "en": "Packs that really tear open, all the holographic cards on show, live matches and notifications.",
+        "it": "Bustine che si strappano davvero, tutte le olografiche in vetrina, le partite in diretta e le notifiche.",
+        "de": "Päckchen, die sich wirklich aufreißen lassen, alle Holo-Karten im Schaufenster, Live-Partien und Benachrichtigungen."
+      },
+      "body": [
+        {
+          "en": "Opening a pack now feels like the real thing: the top strip tears off, the card slides all the way out of the pack and flies to the centre as it turns. MT 10 cards shine gold, MT 9 silver, holographic cards in every colour.",
+          "it": "Aprire una bustina ora è come dal vivo: la striscia in alto si strappa, la carta esce tutta dalla bustina e vola al centro girandosi. Le MT 10 brillano d’oro, le MT 9 d’argento, le olografiche di tutti i colori.",
+          "de": "Ein Päckchen zu öffnen fühlt sich jetzt echt an: Der obere Streifen reißt ab, die Karte gleitet ganz heraus und fliegt drehend in die Mitte. MT-10-Karten leuchten golden, MT 9 silbern, Holo-Karten in allen Farben."
+        },
+        {
+          "en": "You can open up to 10 packs at once, and in the summary every card can be tapped and seen up close.",
+          "it": "Puoi aprire fino a 10 bustine per volta, e nel riepilogo ogni carta si tocca e si guarda da vicino.",
+          "de": "Du kannst bis zu 10 Päckchen auf einmal öffnen, und in der Übersicht lässt sich jede Karte antippen und aus der Nähe ansehen."
+        },
+        {
+          "en": "There are now 16 holographic cards, four per house, and you can see them all on the home screen. Gold packs give them far more often, and every pack shows the exact chance of finding one.",
+          "it": "Le olografiche ora sono 16, quattro per casato, e le vedi tutte in Home. Le bustine d’Oro le regalano molto più spesso, e su ogni bustina c’è la probabilità esatta di trovarne una.",
+          "de": "Es gibt jetzt 16 Holo-Karten, vier pro Haus, und du siehst sie alle auf dem Startbildschirm. Gold-Päckchen enthalten sie viel öfter, und auf jedem Päckchen steht die genaue Chance, eine zu finden."
+        },
+        {
+          "en": "Live matches: from Play you can watch any online or tournament match while it is being played.",
+          "it": "Partite in diretta: da Gioca puoi guardare qualsiasi partita online o di torneo mentre si gioca.",
+          "de": "Live-Partien: Unter Spielen kannst du jede Online- oder Turnierpartie verfolgen, während sie läuft."
+        },
+        {
+          "en": "Notifications: Clash tells you when it is your turn, when someone outbids you at an auction, when a tournament is about to start and when an ally comes online.",
+          "it": "Notifiche: Clash ti avvisa quando tocca a te, quando qualcuno ti supera all’asta, quando un torneo sta per cominciare e quando un alleato entra.",
+          "de": "Benachrichtigungen: Clash sagt dir, wenn du dran bist, wenn dich jemand bei einer Auktion überbietet, wenn ein Turnier gleich beginnt und wenn ein Verbündeter online kommt."
+        },
+        {
+          "en": "The whole game now wears the colours and fonts of the Kingdom, the same as the website.",
+          "it": "Tutto il gioco ora ha i colori e i font del Regno, gli stessi del sito.",
+          "de": "Das ganze Spiel trägt jetzt die Farben und Schriften des Königreichs, dieselben wie die Website."
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "Play Nyfurion Clash",
+            "it": "Gioca a Nyfurion Clash",
+            "de": "Nyfurion Clash spielen"
+          },
+          "url": "https://nyfurion.com/clash"
+        }
+      ]
+    },
     {
       "id": "nyfurion-clash-1-12-novembre-2026",
       "image": "https://nyfurion.com/clash-icona.png?v=2",
