@@ -190,7 +190,7 @@
         </h1>
         <p class="hero-lead" data-i18n="lead">Four floors where the players of Nyfurion <b>meet</b>, sit at a real table and <b>play</b>, and bring their friends up to their own penthouse to <b>bond</b>.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" data-lounge href="/lounge/"><span data-i18n="entra">Enter the Lounge</span>
+          <a class="btn btn-gold" data-lounge href="/lounge-3d/"><span data-i18n="entra">Enter the Lounge</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn" href="#floors"><span data-i18n="giro">Take the tour</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -294,7 +294,7 @@
     </h2>
     <p class="rv" data-i18n="fineT">Sign in with the Google account you use in Nyfurion Clash. Your name, your house, your collection, your decks and your place on the leaderboard come in with you.</p>
     <div class="hero-actions rv">
-      <a class="btn btn-gold" data-lounge href="/lounge/"><span data-i18n="entra">Enter the Lounge</span>
+      <a class="btn btn-gold" data-lounge href="/lounge-3d/"><span data-i18n="entra">Enter the Lounge</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn" href="clash.html"><span data-i18n="scarica">Get Nyfurion Clash</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -311,20 +311,9 @@
     // il pulsante porta alla lounge: in prova sul computer, la lounge in sviluppo (porta 5300)
     (function () {
       var h = location.hostname;
-      if (h === 'localhost' || h === '127.0.0.1') {
-        document.querySelectorAll('[data-lounge]').forEach(function (a) { a.href = 'http://localhost:5300/'; });
-        return;
-      }
-      // online la lounge non e' ancora pubblicata: il pulsante dice "in arrivo" e non porta a una pagina vuota
-      document.querySelectorAll('[data-lounge]').forEach(function (a) {
-        a.removeAttribute('href');
-        a.setAttribute('aria-disabled', 'true');
-        a.style.cursor = 'default';
-        var s = a.querySelector('[data-i18n]');
-        if (s) { s.setAttribute('data-i18n', 'presto'); s.textContent = 'Opening soon'; }
-        var f = a.querySelector('svg');
-        if (f) f.remove();
-      });
+      // online la lounge 3D sta in /lounge-3d/ (3/12/2026); sul computer, in prova, quella in sviluppo (porta 5300)
+      var url = (h === 'localhost' || h === '127.0.0.1') ? 'http://localhost:5300/' : '/lounge-3d/';
+      document.querySelectorAll('[data-lounge]').forEach(function (a) { a.href = url; });
     })();
     // in italiano per chi ha il browser in italiano, come le altre pagine
     var IT = {

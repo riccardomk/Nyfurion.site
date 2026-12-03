@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#232427">
+<title>Nyfurion Lounge</title>
+<script>
+// SE IL CARICAMENTO SI FERMA, LO DICE SULLO SCHERMO (invece di restare per sempre su "Loading..."):
+// un errore mentre la lounge si prepara, oppure piu' di 60 secondi senza finire.
+(function () {
+  function mostra(titolo, msg) {
+    if (window.__loungePronta) return;
+    var s = document.getElementById('car-scegli');
+    if (s) { s.textContent = 'Loading stopped'; s.className = 'car-scegli avviso'; }
+    var box = document.getElementById('car-errore');
+    if (!box) return;
+    box.hidden = false;
+    box.querySelector('b').textContent = titolo;
+    box.querySelector('code').textContent = msg ? String(msg).slice(0, 400) : '';
+  }
+  addEventListener('error', function (e) { if (e.message) mostra('The lounge could not finish loading.', e.message); });
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; mostra('The lounge could not finish loading.', (r && (r.message || r)) || 'unknown error'); });
+  setTimeout(function () { mostra('The lounge is taking too long to load.', 'If it stays like this, press Try again.'); }, 60000);
+})();
+</script>
+  <script type="module" crossorigin src="/lounge-3d/assets/lounge-BTenf1Xr.js"></script>
+  <link rel="modulepreload" crossorigin href="/lounge-3d/assets/racconto-BqmYL0NQ.js">
+  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-BHYE4dRw.css">
+</head>
+<body>
+<canvas id="scena"></canvas>
+
+<div id="caricamento" class="sc">
+  <header class="sc-barra">
+    <p class="sc-marchio"><i class="sc-punto"></i><b>Nyfurion Lounge</b><span>Security control · 4 cameras</span></p>
+    <p class="sc-stato"><span class="sc-live"><i></i>Live</span><span id="sc-ora">--:--:--</span></p>
+  </header>
+  <main class="sc-griglia">
+    <div id="piani-ingresso" class="sc-camere" aria-label="Choose a floor">
+      <button class="sc-cam" data-piano="3" type="button" disabled>
+        <span class="sc-angoli" aria-hidden="true"><i></i></span>
+        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
+        <span class="sc-su"><b class="sc-id">CAM 03</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
+        <span class="sc-giu">
+          <span class="sc-info"><small>Floor 3</small><strong>The Penthouse</strong><span class="sc-frase">Your private suite above the city</span><span class="sc-cose">Deck studio · Collection · Auctions · Game table</span></span>
+          <span class="sc-azioni"><span class="sc-privato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Private</span><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+        </span>
+      </button>
+      <button class="sc-cam presto" data-piano="2" type="button" disabled>
+        <span class="sc-presto"><b>Coming soon</b>We are building the Museum</span>
+        <span class="sc-angoli" aria-hidden="true"><i></i></span>
+        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
+        <span class="sc-su"><b class="sc-id">CAM 02</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
+        <span class="sc-giu">
+          <span class="sc-info"><small>Floor 2</small><strong>The Museum</strong><span class="sc-frase">The story of Nyfurion</span><span class="sc-cose">Royal family · Four houses · Acts · Library</span></span>
+          <span class="sc-azioni"><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+        </span>
+      </button>
+      <button class="sc-cam" data-piano="1" type="button" disabled>
+        <span class="sc-angoli" aria-hidden="true"><i></i></span>
+        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
+        <span class="sc-su"><b class="sc-id">CAM 01</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
+        <span class="sc-giu">
+          <span class="sc-info"><small>Floor 1</small><strong>The Game Hall</strong><span class="sc-frase">Sit at a table and play</span><span class="sc-cose">Ten open tables · Private booths · Leaderboard</span></span>
+          <span class="sc-azioni"><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+        </span>
+      </button>
+      <button class="sc-cam" data-piano="0" type="button" disabled>
+        <span class="sc-angoli" aria-hidden="true"><i></i></span>
+        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
+        <span class="sc-su"><b class="sc-id">CAM 00</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
+        <span class="sc-giu">
+          <span class="sc-info"><small>Floor 0</small><strong>The Lounge</strong><span class="sc-frase">Packs, holographics and the way in</span><span class="sc-cose">The four MT 10 · Holo showcases · Packs</span></span>
+          <span class="sc-azioni"><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
+        </span>
+      </button>
+    </div>
+    <section class="sc-centro">
+      <div id="sc-logo" class="sc-logo"><img src="/lounge-3d/emblemi/VOLPE.webp" alt="Nyfurion" class="sc-volpe"></div>
+      <h1 class="car-titolo"><em>Nyfurion</em><strong>LOUNGE</strong></h1>
+      <p id="car-scegli" class="car-scegli">Loading…</p>
+      <div class="car-barra"><span id="car-avanzamento"></span></div>
+      <input id="nome-visitatore" class="car-nome" maxlength="18" placeholder="Your name (optional)" autocomplete="off" spellcheck="false" hidden>
+      <div id="car-errore" class="car-errore" hidden><b></b><code></code><button type="button" class="pillola" onclick="location.reload()">Try again</button></div>
+      <div class="car-accesso">
+        <button id="accedi" class="pillola oro" disabled>Loading…</button>
+        <p id="chi-sei" class="car-chi" hidden><img alt=""><span></span><button id="esci" type="button">Switch account</button></p>
+        <p class="car-nota">Same account as the Nyfurion Clash app</p>
+      </div>
+    </section>
+  </main>
+  <footer class="sc-piede">
+    <p class="car-comandi">WASD to walk · Shift to run · Mouse to look · E to interact</p>
+    <p class="sc-aiuto">Point at a camera to see it in colour · Click it to step in · <kbd>0</kbd>–<kbd>3</kbd></p>
+  </footer>
+  <button id="entra" class="pillola oro" disabled hidden>Loading…</button>
+</div>
+
+<div id="hud" hidden>
+  <div class="hud-marchio"><img src="/lounge-3d/emblemi/LOGO-piccolo.webp" alt=""><span>NYFURION <b>LOUNGE</b></span><i>Preview</i><em id="online-conta" hidden></em></div>
+  <div class="hud-destra">
+  <div id="piani-tp" class="piani-tp">
+    <button class="tp-apri" type="button" title="Go to a floor (T)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 14h12M8 10h8M10 6h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <b class="tp-n">0</b><span class="tp-nome">The Lounge</span>
+      <svg class="tp-giu" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="tp-elenco" hidden>
+      <p class="tp-titolo">Go to a floor</p>
+      <button data-piano="3" type="button"><b>3</b><span>The Penthouse<small>Your private suite</small></span></button>
+      <button data-piano="2" type="button" class="presto"><b>2</b><span>The Museum<small>Coming soon · we are building it</small></span></button>
+      <button data-piano="1" type="button"><b>1</b><span>The Game Hall<small>Sit at a table and play</small></span></button>
+      <button data-piano="0" type="button"><b>0</b><span>The Lounge<small>Shop, packs and checkout</small></span></button>
+    </div>
+  </div>
+  <div id="portafoglio" class="portafoglio" hidden>
+    <img alt="">
+    <span class="pf-nome"></span>
+    <button class="pf-saldo" type="button" title="Credits">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 6.6l1.6 3.6 3.9.4-2.9 2.6.8 3.8L12 15.1 8.6 17l.8-3.8-2.9-2.6 3.9-.4z" fill="currentColor"/></svg>
+      <b>…</b>
+    </button>
+    <button class="pf-compra" type="button" aria-label="Top up credits">+</button>
+    <button class="pf-legami pf-inv" type="button" title="Your packs (I)" aria-label="Your packs">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10l-.6 2.2.6 2.2v10.4l-.6 2.2.6 2H7l.6-2-.6-2.2V7.9l.6-2.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.4 7.6h9.2M7.4 18.2h9.2" stroke="currentColor" stroke-width="1.2"/><path d="M12 10.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/></svg>
+      <span>Packs</span><i class="pf-l-n pf-inv-n" hidden></i>
+    </button>
+    <button class="pf-legami" type="button" title="Friends (F)" aria-label="Friends">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.4 19c.6-3.3 2.9-5.2 5.6-5.2s5 1.9 5.6 5.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.6" cy="9.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.6 14.2c2.6-.3 4.6 1.3 5.1 4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>Friends</span><i class="pf-l-n" hidden></i>
+    </button>
+  </div>
+  </div>
+  <div id="chat" class="chat">
+    <div class="chat-righe"></div>
+    <form class="chat-scrivi" autocomplete="off">
+      <input maxlength="200" placeholder="Say something to the visitors…" spellcheck="false">
+      <button type="submit" class="pillola oro">Send</button>
+    </form>
+    <button type="button" class="chat-apri"><kbd>Enter</kbd> Chat with the visitors</button>
+  </div>
+  <button id="azione" class="azione" hidden><kbd>E</kbd><span></span></button>
+  <p id="suggerimento" class="suggerimento">WASD walk · Shift run · [ ] speed · Mouse look · E interact · Enter chat</p>
+</div>
+
+<div id="scheda" class="scheda" hidden>
+  <div class="scheda-corpo">
+    <div class="scheda-immagine"><div class="scheda-carta"><img alt=""><span class="scheda-olo"></span></div></div>
+    <div class="scheda-testo">
+      <p class="scheda-sopra"></p>
+      <h2 class="scheda-titolo"><em></em><strong></strong></h2>
+      <div class="scheda-righe"></div>
+      <p class="scheda-effetto"></p>
+      <div class="scheda-regno"><b>In the Kingdom</b><p></p></div>
+      <div class="scheda-azioni">
+        <button id="scheda-compra" class="pillola oro" hidden>Add to basket</button>
+        <button id="scheda-chiudi" class="pillola">Back to the lounge <kbd>E</kbd></button>
+      </div>
+    </div>
+  </div>
+  <button class="scheda-freccia sx" aria-label="Previous">‹</button>
+  <button class="scheda-freccia dx" aria-label="Next">›</button>
+</div>
+
+<div id="dialogo" class="dialogo" hidden>
+  <div class="dialogo-dentro">
+    <p class="dialogo-chi"></p>
+    <p class="dialogo-testo"></p>
+    <div class="dialogo-righe"></div>
+    <div class="dialogo-scelte"></div>
+  </div>
+</div>
+<p id="didascalia" class="didascalia" hidden></p>
+<aside id="lettore" class="lettore" hidden>
+  <img class="lettore-img" alt="">
+  <div class="lettore-testo">
+    <p class="lettore-dove"></p>
+    <h3 class="lettore-nome"></h3>
+    <p class="lettore-sotto"></p>
+    <div class="lettore-dati"></div>
+    <p class="lettore-effetto"></p>
+    <p class="lettore-stato"></p>
+  </div>
+</aside>
+<div id="menu-carta" class="menu-carta" hidden></div>
+<div id="scelta-tavolo" class="scelta-tavolo" hidden><p></p><p class="scelta-effetto"></p><div class="scelta-bottoni"></div></div>
+<div id="barra-tavolo" class="barra-tavolo" hidden>
+  <button data-cmd="mano" class="pillola"><span>Hide hand</span> <kbd>H</kbd></button>
+  <button data-cmd="vista" class="pillola"><span>Top view</span> <kbd>V</kbd></button>
+  <button data-cmd="fine" class="pillola oro"><span>End turn</span> <kbd>Space</kbd></button>
+  <button data-cmd="alzati" class="pillola"><span>Stand up</span> <kbd>Esc</kbd></button>
+</div>
+<div id="gioco" class="gioco" hidden>
+  <div class="gioco-alto"><div class="gioco-lato lui"></div><div class="gioco-turno"></div><div class="gioco-lato tu"></div></div>
+  <div class="gioco-scelta" hidden></div>
+  <div class="gioco-basso">
+    <p class="gioco-riga"></p>
+    <p class="gioco-aiuto"></p>
+    <div class="gioco-azioni"></div>
+    <div class="gioco-comandi"><button class="gioco-fine pillola oro">End turn</button><button class="gioco-alzati pillola">Stand up</button></div>
+  </div>
+</div>
+<div id="partita" class="partita" hidden><iframe title="Nyfurion Clash table" allow="autoplay"></iframe><button class="alzati pillola">Stand up</button></div>
+<button id="suono" class="suono-tasto" type="button" title="Sound on (M)" aria-label="Sound">
+  <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" fill="currentColor"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8M18 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+<div id="velocita" class="velocita" title="Walking speed ( [ and ] )"><span>Speed</span><button class="meno" aria-label="Slower">−</button><b>1.0×</b><button class="piu" aria-label="Faster">+</button></div>
+<button id="carrello" class="carrello" hidden><span>Basket</span><b>0</b><i></i></button>
+
+<div id="crediti-pannello" class="crediti-pannello" hidden>
+  <aside class="cp-foglio" role="dialog" aria-label="Credits">
+    <button class="cp-chiudi" type="button" aria-label="Close">×</button>
+    <header class="cp-testa">
+      <p class="cp-occhiello">Credits</p>
+      <p class="cp-corsivo">Your balance</p>
+      <p class="cp-saldo"><b>…</b></p>
+      <p class="cp-conto">Same account as the Nyfurion Clash app</p>
+    </header>
+    <h3 class="cp-sezione">Free top-up during testing</h3>
+    <div class="cp-tagli"></div>
+    <p class="cp-nota">During the testing phase every top-up is free. The struck price is the one each pack of credits will have.</p>
+  </aside>
+</div>
+<div id="legami-pannello" class="crediti-pannello" hidden>
+  <aside class="cp-foglio lg-foglio" role="dialog" aria-label="Friends">
+    <button class="cp-chiudi" type="button" aria-label="Close">×</button>
+    <header class="cp-testa">
+      <p class="cp-occhiello">Friends</p>
+      <p class="cp-corsivo">Your Legami</p>
+      <p class="cp-conto">The same Legami of the Nyfurion Clash app. Invite a friend who is in the lounge now: if they accept, they come up to your penthouse.</p>
+    </header>
+    <div class="lg-sessione"><b></b><span></span></div>
+    <h3 class="cp-sezione lg-t-on">In the lounge now</h3>
+    <div class="lg-elenco lg-on"></div>
+    <h3 class="cp-sezione lg-t-off">Not in the lounge</h3>
+    <div class="lg-elenco lg-off"></div>
+    <p class="cp-nota lg-nota">Sessions hold up to 30 people, across the shop and every floor. When one is full, new visitors open the next one. Accepting an invite moves your friend into your session.</p>
+  </aside>
+</div>
+<div id="invito" class="invito" hidden role="alertdialog" aria-live="assertive">
+  <img alt="">
+  <div class="iv-testo">
+    <p class="iv-occhiello">Invitation</p>
+    <p class="iv-frase"><b></b> invites you to their penthouse</p>
+    <div class="iv-tempo"><i></i></div>
+  </div>
+  <div class="iv-tasti">
+    <button class="pillola oro iv-si" type="button">Accept <kbd>Y</kbd></button>
+    <button class="pillola iv-no" type="button">Decline <kbd>N</kbd></button>
+  </div>
+</div>
+<div id="studio" class="studio" hidden>
+  <header class="mz-testa">
+    <div class="mz-ap">
+      <p class="mz-occhiello">Deck · saved on your Nyfurion Clash account</p>
+      <h2 class="mz-ap-titolo"><i>Build</i> <b>your deck</b></h2>
+    </div>
+    <div class="mz-fila">
+      <nav class="mz-mazzi" aria-label="Your decks"></nav>
+      <p class="mz-suggerimento" hidden>Right-click a deck to move it or delete it.</p>
+    </div>
+    <div class="mz-esci"><span class="st-salvato">Saved on your account</span><button type="button" class="st-chiudi pillola">Stand up <kbd>Esc</kbd></button></div>
+  </header>
+  <div class="mz-nome" hidden><input maxlength="24" placeholder="rename" aria-label="Deck name"></div>
+  <div class="mz-stato">
+    <div class="mz-stato-riga">
+      <span class="mz-cifra"><b>0</b><i>/40</i></span>
+      <span class="mz-dett"></span>
+    </div>
+    <span class="mz-barra" aria-hidden="true"><i></i></span>
+    <nav class="mz-viste"><button type="button" class="attiva" data-vista="mazzo">Your deck</button><button type="button" data-vista="carte">Add cards</button></nav>
+  </div>
+  <div class="mz-griglia" data-vista="mazzo">
+    <div class="mz-banco"></div>
+    <div class="mz-collezione">
+      <div class="mz-cerca"><span class="mz-cerca-icona"></span><input class="mz-q" type="search" aria-label="Search your cards"><button type="button" class="mz-q-via" aria-label="Cancel" hidden>×</button></div>
+      <div class="mz-filtri"></div>
+      <div class="mz-blocchi"></div>
+    </div>
+  </div>
+  <div class="mz-fondo" hidden></div>
+  <div class="mz-avviso" hidden></div>
+  <div class="sd-anteprima"></div>
+</div>
+<div id="dissolvenza" class="dissolvenza"></div>
+<div id="avviso" class="avviso" hidden></div>
+<div id="joystick" class="joystick" hidden><span></span></div>
+
+</body>
+</html>

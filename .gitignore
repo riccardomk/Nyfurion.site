@@ -21,3 +21,7 @@ downloads/*.apk
 # Le dipendenze si reinstallano: non vanno versionate.
 node_modules/
 **/node_modules/
+
+# la Lounge 3D (3/12/2026): i suoi modelli servono online, si pubblicano
+!lounge-3d/**/*.glb
+!lounge-3d/**/*.hdr
