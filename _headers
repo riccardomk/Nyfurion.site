@@ -45,3 +45,49 @@
 
 /webapp/manifest.webmanifest
   Cache-Control: no-cache, must-revalidate
+
+# LA LOUNGE 3D (3/12/2026). La regola generale qui sopra blocca quello che alla lounge serve:
+# l'accesso con Google (script di apis.google.com e riquadro di nyfurion-app.firebaseapp.com), la stanza online
+# (wss://...workers.dev), il tavolo da gioco che e' una pagina dentro la pagina (X-Frame-Options DENY) e i decoder WebAssembly.
+# Qui la politica si sostituisce con una fatta per la lounge (il "!" toglie quella generale).
+/lounge-3d/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://*.firebaseapp.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https: wss://nyfurion-lounge-stanza.riccardo97-duca.workers.dev; frame-src 'self' https://nyfurion-app.firebaseapp.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+
+# i file della lounge col nome che cambia a ogni versione: si tengono a lungo (caricamento veloce dalla seconda volta)
+/lounge-3d/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/lounge-3d/carte/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/carte2/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/buste/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/bustine/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/modelli/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/texture/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/panorami/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/emblemi/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/ritratti/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/lore/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/storia/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/fonts/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/dati/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/stemmi/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/fazioni/*
+  Cache-Control: public, max-age=604800
+/lounge-3d/starter/*
+  Cache-Control: public, max-age=604800
