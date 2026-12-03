@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="favicon-180.png?v=2" />
+  <title>Nyfurion &mdash; The Lounge</title>
+  <meta name="description" content="The Nyfurion Lounge: a new 3D space in your browser. Meet other players, sit at a real table and play Nyfurion Clash, invite your friends up to your penthouse.">
+  <link rel="stylesheet" href="nav.css">
+  <style>
+    /* LA LOUNGE (3/12/2026): la pagina del nuovo spazio 3D. Stesso linguaggio di App / Contatti / Clash:
+       titolo enorme serif + MAIUSCOLO, sezioni aperte divise da linee sottili, niente riquadri. */
+    :root {
+      --matte-black:#232427;
+      --accent-red:#C9A365;
+      --accent-cyan:#006D7B;
+      --gold:#C9A365;
+      --teal-text:#5CA6AF;
+      --ivory:#EDEDED;
+      --dim:#8C8D8E;
+      --faint:#606163;
+      --line:rgba(237, 237, 237, 0.09);
+      --line-hi:rgba(237, 237, 237, 0.2);
+      --gutter:clamp(1rem,5vw,4.5rem);
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; overflow-x:hidden; }
+    body { background:var(--matte-black); color:var(--ivory); font-family:'Satoshi', sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    a, button { touch-action:manipulation; }
+    a { color:inherit; text-decoration:none; }
+    [hidden] { display:none !important; }
+
+    /* ============ 1. APERTURA: il nome e la volpe d'oro in 3D ============ */
+    .hero {
+      position:relative; isolation:isolate; overflow:hidden;
+      min-height:100vh; min-height:100svh; display:flex; align-items:center;
+      padding:calc(7rem + env(safe-area-inset-top)) var(--gutter) 5.5rem;
+    }
+    .hero::before {
+      content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+      background:
+        radial-gradient(ellipse 38% 52% at 72% 48%, rgba(201, 163, 101, 0.16), transparent 70%),
+        radial-gradient(ellipse 30% 40% at 90% 18%, rgba(0, 109, 123, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 60% at 4% 100%, rgba(201, 163, 101, 0.14), transparent 70%);
+    }
+    /* righe da monitor, appena accennate: e' uno spazio che si guarda dal vivo */
+    .hero::after {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0.35;
+      background:repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 4px);
+    }
+    .hero-in { position:relative; width:100%; max-width:1320px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); }
+    .kicker { display:flex; align-items:center; gap:0.8rem; margin-bottom:clamp(1.1rem,3vh,1.8rem); font-size:0.66rem; font-weight:700; letter-spacing:0.36em; text-transform:uppercase; color:#CDCDCD; }
+    .kicker::before { content:""; width:44px; height:1px; background:var(--gold); flex:0 0 auto; }
+    .kicker .nuovo { color:#16120b; background:var(--gold); padding:0.32rem 0.6rem 0.28rem; border-radius:999px; letter-spacing:0.24em; }
+    .big { line-height:0.88; margin-bottom:clamp(1.4rem,3.5vh,2.2rem); text-shadow:0 6px 40px rgba(0,0,0,0.6); }
+    .big-a { display:block; font-family:'Cinzel', serif; font-weight:500; font-size:clamp(3.4rem,7.4vw,7.6rem); color:#EDEDED; margin-left:-0.03em; }
+    .big-b { display:block; font-weight:700; text-transform:uppercase; white-space:nowrap; font-size:clamp(3rem,6.6vw,7rem); letter-spacing:-0.05em; color:#EDEDED; margin-left:-0.05em; }
+    .big-b i { font-style:normal; color:var(--gold); }
+    .hero-lead { max-width:40ch; font-size:clamp(1.15rem,1.55vw,1.4rem); line-height:1.55; color:#C1C1C2; margin-bottom:clamp(1.5rem,3.5vh,2.2rem); }
+    .hero-lead b { color:#EDEDED; font-weight:600; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:0.7rem; }
+    .hero-small { margin-top:1.2rem; font-size:0.62rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--faint); }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:0.6rem; cursor:pointer;
+      min-height:48px; padding:0 1.45rem; border-radius:999px;
+      font-size:0.66rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+      border:1px solid var(--line-hi); background:rgba(35, 36, 39, 0.45); color:#EDEDED;
+      backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      transition:background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .btn:hover { border-color:#EDEDED; transform:translateY(-2px); }
+    .btn svg { width:14px; height:14px; flex:0 0 auto; transition:transform 0.35s var(--ease); }
+    .btn:hover svg { transform:translateX(3px); }
+    .btn-gold { background:var(--gold); border-color:var(--gold); color:#16120b; box-shadow:0 12px 34px -10px rgba(201, 163, 101, 0.55); }
+    .btn-gold:hover { background:#dcb97c; border-color:#dcb97c; color:#16120b; }
+
+    .volpe { position:relative; aspect-ratio:1 / 1; width:100%; max-width:560px; justify-self:center; }
+    .volpe canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+    .volpe img { position:absolute; inset:18%; width:64%; height:64%; object-fit:contain; opacity:0.55; transition:opacity 0.8s ease; }
+    .volpe.viva img { opacity:0; }
+    .dal-vivo { position:absolute; left:50%; bottom:4%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:0.55rem; font-size:0.6rem; font-weight:700; letter-spacing:0.3em; text-transform:uppercase; color:#B9B3A6; white-space:nowrap; }
+    .dal-vivo i { width:7px; height:7px; border-radius:50%; background:#e05a4f; animation:rec 1.6s steps(1) infinite; }
+    @keyframes rec { 50% { opacity:0.15; } }
+
+    /* ============ sezioni ============ */
+    .sec { position:relative; padding:clamp(4.5rem,11vh,8rem) var(--gutter); border-top:1px solid var(--line); }
+    .sec-in { max-width:1320px; margin:0 auto; }
+    .sec-head { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:clamp(1.2rem,3vw,2.6rem); align-items:end; margin-bottom:clamp(2.4rem,6vh,4rem); }
+    .sec-num { grid-row:span 2; font-family:'Cinzel', serif; font-size:clamp(3.4rem,7vw,6rem); line-height:0.8; color:rgba(201, 163, 101, 0.35); }
+    .sec-kick { font-size:0.62rem; font-weight:700; letter-spacing:0.34em; text-transform:uppercase; color:var(--gold); margin-bottom:0.7rem; }
+    .sec-title { line-height:0.92; }
+    .sec-title em { display:block; font-family:'Cinzel', serif; font-style:normal; font-weight:500; font-size:clamp(2.2rem,4.4vw,4rem); }
+    .sec-title strong { display:block; font-weight:700; text-transform:uppercase; letter-spacing:-0.04em; font-size:clamp(2rem,4vw,3.7rem); }
+
+    /* i piani, a righe come la pulsantiera dell'ascensore */
+    .piani { list-style:none; border-top:1px solid var(--line); }
+    .piano { display:grid; grid-template-columns:clamp(4rem,9vw,7.5rem) minmax(0,1fr) auto; align-items:center; gap:clamp(1rem,3vw,2.6rem); padding:clamp(1.4rem,3.4vh,2.2rem) 0; border-bottom:1px solid var(--line); transition:background 0.4s ease; }
+    .piano:hover { background:linear-gradient(90deg, rgba(201, 163, 101, 0.07), transparent 70%); }
+    .piano-n { font-family:'Cinzel', serif; font-size:clamp(3rem,6vw,5.2rem); line-height:0.8; color:rgba(201, 163, 101, 0.55); text-align:center; transition:color 0.4s ease; }
+    .piano:hover .piano-n { color:#f1d9a4; }
+    .piano h3 { font-weight:700; font-size:clamp(1.05rem,1.6vw,1.35rem); letter-spacing:0.16em; text-transform:uppercase; margin-bottom:0.35rem; }
+    .piano p { max-width:62ch; color:#B5B6B8; line-height:1.6; font-size:clamp(0.95rem,1.2vw,1.05rem); }
+    .cose { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.8rem; }
+    .cose span { font-size:0.7rem; font-weight:600; color:#E6DCC7; padding:0.32rem 0.7rem; border-radius:999px; border:1px solid rgba(201, 163, 101, 0.3); background:rgba(201, 163, 101, 0.08); }
+    .stato { font-size:0.6rem; font-weight:700; letter-spacing:0.26em; text-transform:uppercase; white-space:nowrap; color:var(--teal-text); display:inline-flex; align-items:center; gap:0.5rem; }
+    .stato::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .stato.presto { color:var(--gold); }
+    .stato.privato { color:#CFC6B6; }
+
+    /* meet / play / bond: tre righe larghe, parola enorme a sinistra */
+    .tre { border-top:1px solid var(--line); }
+    .riga { display:grid; grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr); gap:clamp(1.2rem,4vw,4rem); align-items:baseline; padding:clamp(1.8rem,5vh,3rem) 0; border-bottom:1px solid var(--line); }
+    .parola { font-weight:800; text-transform:uppercase; letter-spacing:-0.05em; line-height:0.85; font-size:clamp(3.2rem,8.5vw,8rem); color:transparent; -webkit-text-stroke:1px rgba(237, 237, 237, 0.45); transition:color 0.5s ease, -webkit-text-stroke-color 0.5s ease; }
+    .riga:hover .parola { color:#EDEDED; -webkit-text-stroke-color:transparent; }
+    .parola i { font-style:normal; color:var(--gold); -webkit-text-stroke:0; }
+    .riga h3 { font-family:'Cinzel', serif; font-weight:500; font-size:clamp(1.5rem,2.4vw,2.1rem); margin-bottom:0.6rem; }
+    .riga p { color:#B5B6B8; line-height:1.65; font-size:clamp(1rem,1.25vw,1.12rem); max-width:52ch; }
+    .riga p b { color:#EDEDED; font-weight:600; }
+
+    /* l'account: una fascia aperta col pulsante */
+    .fine { text-align:center; padding:clamp(5rem,13vh,9rem) var(--gutter); border-top:1px solid var(--line); position:relative; isolation:isolate; overflow:hidden; }
+    .fine::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 45% 60% at 50% 100%, rgba(201, 163, 101, 0.16), transparent 70%); }
+    .fine .big-a { font-size:clamp(2.6rem,5.6vw,5.4rem); }
+    .fine .big-b { font-size:clamp(2.3rem,5vw,4.8rem); white-space:normal; }
+    .fine p { max-width:56ch; margin:0 auto 2rem; color:#B5B6B8; line-height:1.65; font-size:clamp(1rem,1.3vw,1.15rem); }
+    .fine .hero-actions { justify-content:center; }
+
+    .foot { display:flex; justify-content:space-between; gap:1rem; padding:2rem var(--gutter); border-top:1px solid var(--line); font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--faint); }
+
+    .js .rv { opacity:0; transform:translateY(24px); transition:opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .js .rv.on { opacity:1; transform:none; }
+
+    @media (max-width: 900px) {
+      .hero-in { grid-template-columns:1fr; }
+      .volpe { max-width:360px; order:-1; margin-bottom:-1rem; }
+      .piano { grid-template-columns:3.4rem minmax(0,1fr); }
+      .piano .stato { grid-column:2; }
+      .riga { grid-template-columns:1fr; }
+      .sec-head { grid-template-columns:1fr; }
+      .sec-num { grid-row:auto; font-size:3.2rem; margin-bottom:0.6rem; }
+      .foot { flex-direction:column; text-align:center; }
+    }
+    @media (prefers-reduced-motion:reduce) { .dal-vivo i { animation:none; } .js .rv { opacity:1; transform:none; } }
+  </style>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@600,700,800&f[]=satoshi@300,400,500,700,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700;900&display=swap">
+  <style id="cinzel-dritto">em,i{font-synthesis:none}</style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <nav id="topnav">
+    <div class="nav-scroll" id="navScroll">
+      <div class="nav-track">
+        <a href="index.html" class="nav-home">Home</a>
+        <a href="lounge.html" class="nav-lounge active">Lounge<span class="nav-nuovo">New</span></a>
+        <a href="book.html" class="nav-book">Book<svg class="nav-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.4l2.95 6.27 6.85.8-5.07 4.7 1.36 6.77L12 17.52l-6.09 3.42 1.36-6.77L2.2 9.47l6.85-.8z"/></svg></a>
+        <a href="lore.html">Lore</a>
+        <a href="characters.html">Characters</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="nfts.html">NFTs</a>
+        <a href="journey.html">Journey</a>
+        <a href="archive.html">Holder</a>
+        <a href="contacts.html">Contact</a>
+        <a href="app.html">App</a>
+        <a href="clash.html">Nyfurion Clash</a>
+        <span class="nav-sep"></span>
+        <a href="index.html#choose" class="nav-cta">Choose Your Side</a>
+      </div>
+    </div>
+    <div class="nav-prog" id="navProg" aria-hidden="true"></div>
+  </nav>
+
+  <!-- 1. APERTURA -->
+  <header class="hero">
+    <div class="hero-in">
+      <div>
+        <p class="kicker"><span class="nuovo" data-i18n="nuovo">New</span><span data-i18n="kicker">A 3D space in your browser</span></p>
+        <h1 class="big">
+          <span class="big-a">The</span>
+          <span class="big-b">Lounge<i>.</i></span>
+        </h1>
+        <p class="hero-lead" data-i18n="lead">Four floors where the players of Nyfurion <b>meet</b>, sit at a real table and <b>play</b>, and bring their friends up to their own penthouse to <b>bond</b>.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" data-lounge href="/lounge/"><span data-i18n="entra">Enter the Lounge</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#floors"><span data-i18n="giro">Take the tour</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        </div>
+        <p class="hero-small" data-i18n="piccolo">Best on a computer &middot; Same account as Nyfurion Clash</p>
+      </div>
+      <div class="volpe" id="volpe" aria-hidden="true">
+        <img src="assets/lounge/volpe.webp" alt="">
+        <span class="dal-vivo"><i></i><span data-i18n="vivo">Live in 3D</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. I PIANI -->
+  <section class="sec" id="floors">
+    <div class="sec-in">
+      <div class="sec-head rv">
+        <span class="sec-num">IV</span>
+        <p class="sec-kick" data-i18n="pianiKick">One building</p>
+        <h2 class="sec-title"><em data-i18n="pianiA">Four floors,</em><strong data-i18n="pianiB">all alive.</strong></h2>
+      </div>
+      <ol class="piani">
+        <li class="piano rv">
+          <span class="piano-n">3</span>
+          <div>
+            <h3 data-i18n="p3">The Penthouse</h3>
+            <p data-i18n="p3t">Your private suite above the city. Your real collection on the wall, your decks at the desk, your auctions live. Only the friends you invite come up.</p>
+            <div class="cose"><span data-i18n="p3a">Deck studio</span><span data-i18n="p3b">Your collection</span><span data-i18n="p3c">Live auctions</span><span data-i18n="p3d">Game table</span></div>
+          </div>
+          <span class="stato privato" data-i18n="privato">Private</span>
+        </li>
+        <li class="piano rv">
+          <span class="piano-n">2</span>
+          <div>
+            <h3 data-i18n="p2">The Museum</h3>
+            <p data-i18n="p2t">The story of Nyfurion, hall by hall. We are building it right now.</p>
+          </div>
+          <span class="stato presto" data-i18n="presto">Coming soon</span>
+        </li>
+        <li class="piano rv">
+          <span class="piano-n">1</span>
+          <div>
+            <h3 data-i18n="p1">The Game Hall</h3>
+            <p data-i18n="p1t">An open hall full of tables, and every one of them is playable with the real rules of Nyfurion Clash. On the far wall, the live leaderboard of the app.</p>
+            <div class="cose"><span data-i18n="p1a">Playable tables</span><span data-i18n="p1b">The four houses</span><span data-i18n="p1c">Live leaderboard</span></div>
+          </div>
+          <span class="stato" data-i18n="aperto">Open</span>
+        </li>
+        <li class="piano rv">
+          <span class="piano-n">0</span>
+          <div>
+            <h3 data-i18n="p0">The Lounge</h3>
+            <p data-i18n="p0t">The way in. The packs on the wall, the holographic cards in their showcases, the four MT 10 under the open ceiling.</p>
+            <div class="cose"><span data-i18n="p0a">Packs</span><span data-i18n="p0b">Holographic showcases</span><span data-i18n="p0c">The four MT 10</span></div>
+          </div>
+          <span class="stato" data-i18n="aperto">Open</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. MEET / PLAY / BOND -->
+  <section class="sec">
+    <div class="sec-in">
+      <div class="sec-head rv">
+        <span class="sec-num">III</span>
+        <p class="sec-kick" data-i18n="treKick">Why come in</p>
+        <h2 class="sec-title"><em data-i18n="treA">More than a game,</em><strong data-i18n="treB">a place.</strong></h2>
+      </div>
+      <div class="tre">
+        <div class="riga rv">
+          <span class="parola">Meet<i>.</i></span>
+          <div>
+            <h3 data-i18n="m1">Other players, for real</h3>
+            <p data-i18n="m1t">Each session holds up to <b>30 people</b>, all walking the same floors at the same time. See who is around and talk in the chat.</p>
+          </div>
+        </div>
+        <div class="riga rv">
+          <span class="parola">Play<i>.</i></span>
+          <div>
+            <h3 data-i18n="m2">Sit down at a table</h3>
+            <p data-i18n="m2t">Walk up to any table and take a seat: the cards are the cards of <b>Nyfurion Clash</b>, with the same rules. Where two bots are playing, you take one of their places.</p>
+          </div>
+        </div>
+        <div class="riga rv">
+          <span class="parola">Bond<i>.</i></span>
+          <div>
+            <h3 data-i18n="m3">Your friends, up to your place</h3>
+            <p data-i18n="m3t">Your allies and followers from the app are here too. <b>Invite them</b>: they join your session and come up to your penthouse.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. L'ACCOUNT -->
+  <section class="fine">
+    <h2 class="big rv">
+      <span class="big-a" data-i18n="fineA">Same account,</span>
+      <span class="big-b" data-i18n="fineB">your world<i>.</i></span>
+    </h2>
+    <p class="rv" data-i18n="fineT">Sign in with the Google account you use in Nyfurion Clash. Your name, your house, your collection, your decks and your place on the leaderboard come in with you.</p>
+    <div class="hero-actions rv">
+      <a class="btn btn-gold" data-lounge href="/lounge/"><span data-i18n="entra">Enter the Lounge</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="clash.html"><span data-i18n="scarica">Get Nyfurion Clash</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>&copy; Nyfurion</span>
+    <span data-i18n="piede">The Lounge &middot; a new space of the Realm</span>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+    // il pulsante porta alla lounge: in prova sul computer, la lounge in sviluppo (porta 5300)
+    (function () {
+      var h = location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1') {
+        document.querySelectorAll('[data-lounge]').forEach(function (a) { a.href = 'http://localhost:5300/'; });
+        return;
+      }
+      // online la lounge non e' ancora pubblicata: il pulsante dice "in arrivo" e non porta a una pagina vuota
+      document.querySelectorAll('[data-lounge]').forEach(function (a) {
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled', 'true');
+        a.style.cursor = 'default';
+        var s = a.querySelector('[data-i18n]');
+        if (s) { s.setAttribute('data-i18n', 'presto'); s.textContent = 'Opening soon'; }
+        var f = a.querySelector('svg');
+        if (f) f.remove();
+      });
+    })();
+    // in italiano per chi ha il browser in italiano, come le altre pagine
+    var IT = {
+      nuovo: 'Novit&agrave;', kicker: 'Uno spazio 3D nel browser',
+      lead: 'Quattro piani dove i giocatori di Nyfurion si <b>incontrano</b>, si siedono a un tavolo vero a <b>giocare</b> e portano gli amici su nel proprio attico per <b>stringere legami</b>.',
+      entra: 'Entra nella Lounge', giro: 'Fai il giro', piccolo: 'Meglio da computer &middot; Stesso account di Nyfurion Clash', vivo: 'Dal vivo in 3D',
+      pianiKick: 'Un solo palazzo', pianiA: 'Quattro piani,', pianiB: 'tutti vivi.',
+      p3: "L'Attico", p3t: 'La tua suite privata sopra la citt&agrave;. La tua collezione vera alla parete, i tuoi mazzi alla scrivania, le tue aste dal vivo. Salgono solo gli amici che inviti.',
+      p3a: 'Studio del mazzo', p3b: 'La tua collezione', p3c: 'Aste dal vivo', p3d: 'Tavolo da gioco', privato: 'Privato',
+      p2: 'Il Museo', p2t: 'La storia di Nyfurion, sala dopo sala. Ci stiamo lavorando proprio adesso.', presto: 'In arrivo',
+      p1: 'La Sala da gioco', p1t: 'Una grande sala piena di tavoli, e a ognuno si gioca davvero con le regole vere di Nyfurion Clash. Sulla parete in fondo, la classifica dal vivo dell’app.',
+      p1a: 'Tavoli giocabili', p1b: 'I quattro casati', p1c: 'Classifica dal vivo', aperto: 'Aperto',
+      p0: 'La Lounge', p0t: "L'ingresso. Le bustine alla parete, le carte olografiche nelle vetrine, le quattro MT 10 sotto l'affaccio.",
+      p0a: 'Bustine', p0b: 'Vetrine olografiche', p0c: 'Le quattro MT 10',
+      treKick: 'Perch&eacute; entrare', treA: 'Pi&ugrave; di un gioco,', treB: 'un luogo.',
+      m1: 'Altri giocatori, davvero', m1t: 'Ogni sessione tiene fino a <b>30 persone</b>, tutte negli stessi piani nello stesso momento. Vedi chi c’&egrave; e parli in chat.',
+      m2: 'Siediti a un tavolo', m2t: 'Avvicinati a un tavolo e prendi posto: le carte sono quelle di <b>Nyfurion Clash</b>, con le stesse regole. Dove giocano due bot, prendi il posto di uno dei due.',
+      m3: 'I tuoi amici, a casa tua', m3t: 'I tuoi alleati e seguaci dell’app ci sono anche qui. <b>Invitali</b>: entrano nella tua sessione e salgono nel tuo attico.',
+      fineA: 'Stesso account,', fineB: 'il tuo mondo<i>.</i>',
+      fineT: "Entra con l'account Google che usi in Nyfurion Clash. Il tuo nome, il tuo casato, la tua collezione, i tuoi mazzi e il tuo posto in classifica entrano con te.",
+      scarica: 'Scarica Nyfurion Clash', piede: 'La Lounge &middot; un nuovo spazio del Regno'
+    };
+    if ((navigator.language || 'en').toLowerCase().indexOf('it') === 0) {
+      document.documentElement.lang = 'it';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (IT[k]) el.innerHTML = IT[k]; });
+    }
+    var rv = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (voci) {
+        voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add('on'); io.unobserve(v.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      rv.forEach(function (el) { io.observe(el); });
+    } else { rv.forEach(function (el) { el.classList.add('on'); }); }
+  </script>
+  <script type="module">
+    // LA VOLPE D'ORO IN 3D, la stessa della home della lounge: estrusa dai contorni del logo (assets/lounge/logo3d.json)
+    import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    const box = document.getElementById('volpe');
+    try {
+      const dati = await (await fetch('assets/lounge/logo3d.json')).json();
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      box.appendChild(renderer.domElement);
+      const scena = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scena.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
+      const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+      const chiave = new THREE.DirectionalLight(0xfff0d8, 2.2);
+      chiave.position.set(2, 3, 4);
+      const lampo = new THREE.PointLight(0xffe2a8, 18, 12, 1.6);
+      scena.add(chiave, lampo, new THREE.AmbientLight(0x2a2218, 0.6));
+      const forme = dati.forme.map((f) => {
+        const s = new THREE.Shape(f.fuori.map(([x, y]) => new THREE.Vector2(x, -y)));
+        s.holes = f.buchi.map((b) => new THREE.Path(b.map(([x, y]) => new THREE.Vector2(x, -y))));
+        return s;
+      });
+      const geo = new THREE.ExtrudeGeometry(forme, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.009, bevelSegments: 4, curveSegments: 1 });
+      geo.center();
+      const oro = new THREE.MeshPhysicalMaterial({ color: 0xe2b768, metalness: 1, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.18, envMapIntensity: 1.5 });
+      const fianco = new THREE.MeshPhysicalMaterial({ color: 0xb98a45, metalness: 1, roughness: 0.34, envMapIntensity: 1.2 });
+      const volpe = new THREE.Mesh(geo, [oro, fianco]);
+      scena.add(volpe);
+      const larghezza = dati.larghezza || 2;
+      function misura() {
+        const r = box.getBoundingClientRect();
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / Math.max(1, r.height);
+        const alt = Math.max(2.6, (larghezza * 1.45) / Math.max(0.2, camera.aspect));
+        camera.position.set(0, 0, alt / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(misura).observe(box);
+      misura();
+      const mouse = new THREE.Vector2(), voluto = new THREE.Vector2();
+      addEventListener('pointermove', (e) => voluto.set((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1));
+      const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const orologio = new THREE.Clock();
+      let visibile = true;
+      new IntersectionObserver((v) => (visibile = v[0].isIntersecting)).observe(box);
+      renderer.setAnimationLoop(() => {
+        if (!visibile) return;
+        const t = fermo ? 0 : orologio.getElapsedTime();
+        mouse.lerp(voluto, 0.05);
+        volpe.rotation.y = Math.sin(t * 0.45) * 0.42 + mouse.x * 0.3;
+        volpe.rotation.x = mouse.y * 0.16 + Math.sin(t * 0.31) * 0.04;
+        volpe.position.y = Math.sin(t * 0.9) * 0.05;
+        lampo.position.set(Math.sin(t * 0.7) * 2.6, 1.2 + Math.cos(t * 0.5) * 0.8, 2.4);
+        renderer.render(scena, camera);
+      });
+      box.classList.add('viva');
+    } catch (e) {
+      // senza 3D resta il logo disegnato
+    }
+  </script>
+  <script src="nav.js" defer></script>
+</body>
+</html>

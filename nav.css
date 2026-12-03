@@ -95,3 +95,14 @@
 }
 @media (prefers-reduced-motion:reduce){ #topnav .nav-star { animation:none; } }
 @media (max-width:560px){ #topnav .nav-star { width:11px; height:11px; } }
+/* the Lounge (3/12/2026): the new 3D space, right after Home, with a small gold NEW tag */
+#topnav a.nav-lounge { gap:0.5rem; color:#EDEDED; font-weight:600; }
+#topnav a.nav-lounge::after { background:linear-gradient(90deg, #E3CFA6, #C9A365); }
+#topnav .nav-nuovo {
+  font-size:0.5rem; font-weight:800; letter-spacing:0.14em; line-height:1;
+  color:#16120b; background:#C9A365; padding:0.26rem 0.42rem 0.22rem; border-radius:999px;
+  box-shadow:0 0 12px rgba(201, 163, 101, 0.55); animation:navNuovo 3.4s ease-in-out infinite;
+}
+@keyframes navNuovo { 0%,100% { box-shadow:0 0 6px rgba(201, 163, 101, 0.35); } 50% { box-shadow:0 0 14px rgba(227, 207, 166, 0.9); } }
+@media (prefers-reduced-motion:reduce){ #topnav .nav-nuovo { animation:none; } }
+@media (max-width:560px){ #topnav .nav-nuovo { font-size:0.46rem; padding:0.22rem 0.36rem 0.2rem; } }
