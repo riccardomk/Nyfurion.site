@@ -1,3 +1,22 @@
 [
-  { "id": "vanguard", "nome": "Vanguard", "sotto": "Armoured explorer · realistic" }
+  {
+    "id": "vanguard",
+    "nome": "Vanguard",
+    "sotto": "Armoured explorer · realistic"
+  },
+  {
+    "id": "ch04",
+    "nome": "Siren",
+    "sotto": "Aquatic warrior · creature"
+  },
+  {
+    "id": "ch44",
+    "nome": "Alien Soldier",
+    "sotto": "Armoured alien · realistic"
+  },
+  {
+    "id": "ch45",
+    "nome": "Crypto",
+    "sotto": "Shadow agent · realistic"
+  }
 ]
