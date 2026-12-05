@@ -24,69 +24,24 @@
   setTimeout(function () { mostra('The lounge is taking too long to load.', 'If it stays like this, press Try again.'); }, 60000);
 })();
 </script>
-  <script type="module" crossorigin src="/lounge-3d/assets/lounge-MIVhSYqq.js"></script>
+  <script type="module" crossorigin src="/lounge-3d/assets/lounge-BJuzvu6m.js"></script>
   <link rel="modulepreload" crossorigin href="/lounge-3d/assets/preload-helper-C3WzG6IV.js">
-  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-BAf9Qzb2.css">
+  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-D60V9KjM.css">
 </head>
 <body>
 <canvas id="scena"></canvas>
 
-<div id="caricamento" class="sc">
-  <header class="sc-barra">
-    <p class="sc-marchio"><i class="sc-punto"></i><b>Nyfurion Lounge</b><span>Security control · 4 cameras</span></p>
-    <p class="sc-stato"><span class="sc-live"><i></i>Live</span><span id="sc-ora">--:--:--</span></p>
+<div id="caricamento" class="hall">
+  <div class="hall-sfondo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="hall-barra">
+    <p class="hall-marchio"><img src="/lounge-3d/emblemi/VOLPE.webp" alt=""><b>Nyfurion</b><span>Lounge</span></p>
+    <p class="hall-ora"><span>Lounge time</span><span id="sc-ora">--:--:--</span></p>
   </header>
-  <main class="sc-griglia">
-    <div id="piani-ingresso" class="sc-camere" aria-label="Choose a floor">
-      <button class="sc-cam" data-piano="3" type="button" disabled>
-        <video class="sc-video" src="/lounge-3d/home/cam3.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true"></video>
-        <span class="sc-grana" aria-hidden="true"></span>
-        <span class="sc-angoli" aria-hidden="true"><i></i></span>
-        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
-        <span class="sc-su"><b class="sc-id">CAM 03</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
-        <span class="sc-giu">
-          <span class="sc-info"><small>Floor 3</small><strong>The Penthouse</strong><span class="sc-frase">Your private suite above the city</span><span class="sc-cose">Deck studio · Collection · Auctions · Game table</span></span>
-          <span class="sc-azioni"><span class="sc-privato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Private</span><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
-        </span>
-      </button>
-      <button class="sc-cam presto" data-piano="2" type="button" disabled>
-        <video class="sc-video" src="/lounge-3d/home/cam2.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true"></video>
-        <span class="sc-grana" aria-hidden="true"></span>
-        <span class="sc-presto"><b>Coming soon</b>We are building the Museum</span>
-        <span class="sc-angoli" aria-hidden="true"><i></i></span>
-        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
-        <span class="sc-su"><b class="sc-id">CAM 02</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
-        <span class="sc-giu">
-          <span class="sc-info"><small>Floor 2</small><strong>The Museum</strong><span class="sc-frase">The story of Nyfurion</span><span class="sc-cose">Royal family · Four houses · Acts · Library</span></span>
-          <span class="sc-azioni"><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
-        </span>
-      </button>
-      <button class="sc-cam" data-piano="1" type="button" disabled>
-        <video class="sc-video" src="/lounge-3d/home/cam1.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true"></video>
-        <span class="sc-grana" aria-hidden="true"></span>
-        <span class="sc-angoli" aria-hidden="true"><i></i></span>
-        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
-        <span class="sc-su"><b class="sc-id">CAM 01</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
-        <span class="sc-giu">
-          <span class="sc-info"><small>Floor 1</small><strong>The Game Hall</strong><span class="sc-frase">Sit at a table and play</span><span class="sc-cose">Ten open tables · Private booths · Leaderboard</span></span>
-          <span class="sc-azioni"><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
-        </span>
-      </button>
-      <button class="sc-cam" data-piano="0" type="button" disabled>
-        <video class="sc-video" src="/lounge-3d/home/cam0.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true"></video>
-        <span class="sc-grana" aria-hidden="true"></span>
-        <span class="sc-angoli" aria-hidden="true"><i></i></span>
-        <span class="sc-segnale" aria-hidden="true">Connecting…</span>
-        <span class="sc-su"><b class="sc-id">CAM 00</b><span class="sc-rec"><i></i>REC</span><span class="sc-tempo"></span></span>
-        <span class="sc-giu">
-          <span class="sc-info"><small>Floor 0</small><strong>The Lounge</strong><span class="sc-frase">Packs, holographics and the way in</span><span class="sc-cose">The four MT 10 · Holo showcases · Packs</span></span>
-          <span class="sc-azioni"><em class="sc-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>
-        </span>
-      </button>
-    </div>
-    <section class="sc-centro">
-      <div id="sc-logo" class="sc-logo"><img src="/lounge-3d/emblemi/VOLPE.webp" alt="Nyfurion" class="sc-volpe"><video class="sc-volpe-video" src="/lounge-3d/home/logo.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true"></video></div>
+  <main class="hall-corpo">
+    <section class="hall-ingresso">
+      <div id="sc-logo" class="hall-logo"><img src="/lounge-3d/emblemi/VOLPE.webp" alt="Nyfurion" class="hall-volpe"><span class="hall-luccichio" aria-hidden="true"></span></div>
       <h1 class="car-titolo"><em>Nyfurion</em><strong>LOUNGE</strong></h1>
+      <p class="hall-frase">The private club of Nyfurion Clash. Shop the packs, play at the tables, live in your penthouse.</p>
       <p id="car-scegli" class="car-scegli">Sign in to step in</p>
       <div class="car-barra"><span id="car-avanzamento"></span></div>
       <input id="nome-visitatore" class="car-nome" maxlength="18" placeholder="Your name (optional)" autocomplete="off" spellcheck="false" hidden>
@@ -97,10 +52,33 @@
         <p class="car-nota">Same account as the Nyfurion Clash app</p>
       </div>
     </section>
+    <nav id="piani-ingresso" class="hall-piani" aria-label="Choose a floor">
+      <p class="hall-piani-tit"><span>The directory</span><i></i></p>
+      <button class="hall-piano" data-piano="3" type="button" disabled>
+        <b class="hall-n">3</b>
+        <span class="hall-info"><strong>The Penthouse</strong><small>Your private suite above the clouds</small><em>Trophy case · Collection · Bar · Game table</em></span>
+        <span class="hall-lato"><span class="hall-privato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Private</span><span class="hall-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="hall-piano presto" data-piano="2" type="button" disabled>
+        <b class="hall-n">2</b>
+        <span class="hall-info"><strong>The Museum</strong><small>The story of Nyfurion</small><em>Royal family · Four houses · Acts</em></span>
+        <span class="hall-lato"><span class="hall-presto">Coming soon</span><span class="hall-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="hall-piano" data-piano="1" type="button" disabled>
+        <b class="hall-n">1</b>
+        <span class="hall-info"><strong>The Game Hall</strong><small>Sit at a table and play</small><em>Open tables · House corners · Leaderboard</em></span>
+        <span class="hall-lato"><span class="hall-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+      <button class="hall-piano" data-piano="0" type="button" disabled>
+        <b class="hall-n">0</b>
+        <span class="hall-info"><strong>The Lounge</strong><small>Packs, holographics and the way in</small><em>The four MT 10 · Holo showcases · Packs</em></span>
+        <span class="hall-lato"><span class="hall-vai">Step in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </button>
+    </nav>
   </main>
-  <footer class="sc-piede">
-    <p class="car-comandi">WASD to walk · Shift to run · Mouse to look · E to interact</p>
-    <p class="sc-aiuto">Point at a camera to see it in colour · Click it to step in · <kbd>0</kbd>–<kbd>3</kbd></p>
+  <footer class="hall-piede">
+    <p class="car-comandi">WASD walk · Shift run · Mouse look · E interact · P photo · 1-4 emotes</p>
+    <p class="car-crediti">Golden fox companion: model by PixelMannen (CC0), rig and animation by @tomkranis (CC BY 4.0), via the Khronos glTF samples.</p>
   </footer>
   <button id="entra" class="pillola oro" disabled hidden>Loading…</button>
 </div>
@@ -157,7 +135,7 @@
     <button type="button" class="chat-apri"><kbd>Enter</kbd> Chat with the visitors</button>
   </div>
   <button id="azione" class="azione" hidden><kbd>E</kbd><span></span></button>
-  <p id="suggerimento" class="suggerimento">WASD walk · Shift run · [ ] speed · Mouse look · E interact · Enter chat</p>
+  <p id="suggerimento" class="suggerimento">WASD walk · Shift run · Mouse look · E interact · P photo · 1-4 emotes · C fox · Enter chat</p>
 </div>
 
 <div id="scheda" class="scheda" hidden>
