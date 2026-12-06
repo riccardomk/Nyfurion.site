@@ -46,17 +46,25 @@
   setTimeout(function () { mostra('The lounge is taking too long to load.', 'If it stays like this, press Try again.'); }, 60000);
 })();
 </script>
-  <script type="module" crossorigin src="/lounge-3d/assets/lounge-yNDVIO_a.js"></script>
+  <script type="module" crossorigin src="/lounge-3d/assets/lounge-BwK3UUmJ.js"></script>
   <link rel="modulepreload" crossorigin href="/lounge-3d/assets/preload-helper-C3WzG6IV.js">
-  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-D0e6lcEV.css">
+  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-CVg0VjPb.css">
 </head>
 <body>
 <canvas id="scena"></canvas>
 
 <div id="caricamento" class="hall">
+  <!-- (6/12/2026) LA LOUNGE DAL VIVO dietro la pagina d'ingresso: una ripresa lenta per piano (public/clip, registrate con
+       ?clip e strumenti/clip_home.py); passando su un piano della directory compare il suo -->
+  <div class="hall-clip" aria-hidden="true">
+    <video class="on" data-piano="0" data-clip="lounge" muted loop playsinline preload="auto"></video>
+    <video data-piano="1" data-clip="hall" muted loop playsinline preload="none"></video>
+    <video data-piano="3" data-clip="attico" muted loop playsinline preload="none"></video>
+  </div>
   <div class="hall-sfondo" aria-hidden="true"><i></i><i></i><i></i></div>
   <header class="hall-barra">
     <p class="hall-marchio"><img src="/lounge-3d/emblemi/VOLPE.webp" alt=""><b>Nyfurion</b><span>Lounge</span></p>
+    <p class="hall-diretta" hidden><i></i><span>Live</span><b>The Lounge</b></p>
     <p class="hall-ora"><span>Lounge time</span><span id="sc-ora">--:--:--</span></p>
   </header>
   <main class="hall-corpo">
@@ -100,10 +108,66 @@
   </main>
   <footer class="hall-piede">
     <p class="car-comandi">WASD walk · Shift run · Mouse look · E interact · P photo · 1-4 emotes</p>
-    <p class="car-crediti">Golden fox companion: model by PixelMannen (CC0), rig and animation by @tomkranis (CC BY 4.0), via the Khronos glTF samples.</p>
+    <p class="car-crediti">Golden fox companion: model by PixelMannen (CC0), rig and animation by @tomkranis (CC BY 4.0), via the Khronos glTF samples. Furniture and textures: Poly Haven (CC0). <a href="CREDITS.txt" target="_blank" rel="noopener">Credits &amp; licenses</a></p>
   </footer>
   <button id="entra" class="pillola oro" disabled hidden>Loading…</button>
 </div>
+<script>
+// LE CLIP DELLA HOME (6/12/2026, "devi farla vivere la pagina", "deve avere un senso con switch di cam sulle altre
+// sale"): subito, prima del 3D. Parte la lounge; ogni 5 secondi taglia sul piano dopo (lounge, sala giochi, attico),
+// come un montaggio; passando su un piano della directory resta su quello. Il museo no: e' chiuso al pubblico.
+// Se una clip non c'e' (o non parte) si salta; senza clip la pagina resta com'era. Movimento ridotto: solo la prima
+// immagine. Risparmio dati: solo la prima clip.
+(function () {
+  var box = document.querySelector('.hall-clip');
+  if (!box) return;
+  var vids = [].slice.call(box.querySelectorAll('video'));
+  var diretta = document.querySelector('.hall-diretta'), nome = diretta && diretta.querySelector('b');
+  var NOMI = { 0: 'The Lounge', 1: 'The Game Hall', 2: 'The Museum', 3: 'The Penthouse' };
+  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var poca = !!(navigator.connection && navigator.connection.saveData);
+  var ora = vids[0], fermo = false, prossima = 0;
+  // l'indirizzo delle clip: lo stesso del logo (sul sito /lounge-3d/, in anteprima /)
+  var logo = document.querySelector('.hall-marchio img');
+  var base = ((logo && logo.getAttribute('src')) || '/emblemi/VOLPE.webp').replace(/emblemi\/VOLPE\.webp.*$/, '');
+  vids.forEach(function (v, i) { v.src = base + 'clip/' + v.dataset.clip + '.mp4'; if (i === 0) v.poster = base + 'clip/' + v.dataset.clip + '.jpg'; });
+  function gioca(v) { if (calma) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function mostra(v) {
+    if (!v || v.dataset.rotto || v === ora) return;
+    v.preload = 'auto';
+    gioca(v);
+    vids.forEach(function (x) { x.classList.toggle('on', x === v); });
+    var prima = ora;
+    setTimeout(function () { if (prima !== ora) prima.pause(); }, 1600);
+    ora = v;
+    if (nome) nome.textContent = NOMI[v.dataset.piano] || '';
+  }
+  vids.forEach(function (v) {
+    v.addEventListener('loadeddata', function () {
+      if (v !== vids[0]) return;
+      box.classList.add('viva'); if (diretta) diretta.hidden = false;
+      if (!calma && !poca) vids.forEach(function (x) { if (x.preload !== 'auto') { x.preload = 'auto'; x.load(); } });
+    });
+    v.addEventListener('error', function () { v.dataset.rotto = '1'; if (v === ora && v !== vids[0]) mostra(vids[0]); });
+  });
+  gioca(vids[0]);
+  // il giro fra i piani
+  setInterval(function () {
+    if (fermo || calma || poca || document.hidden || box.closest('[hidden]')) return;
+    for (var i = 1; i <= vids.length; i++) {
+      var v = vids[(vids.indexOf(ora) + i) % vids.length];
+      if (!v.dataset.rotto && v.readyState >= 2) { mostra(v); break; }
+    }
+  }, 5000);
+  // la directory: il piano sotto il mouse (o col tasto Tab) si vede dietro
+  [].forEach.call(document.querySelectorAll('.hall-piano[data-piano]'), function (b) {
+    var su = function () { if (poca) return; fermo = true; clearTimeout(prossima); var v = box.querySelector('video[data-piano="' + b.dataset.piano + '"]'); mostra(v); };
+    var giu = function () { clearTimeout(prossima); prossima = setTimeout(function () { fermo = false; }, 3500); };
+    b.addEventListener('pointerenter', su); b.addEventListener('focus', su);
+    b.addEventListener('pointerleave', giu); b.addEventListener('blur', giu);
+  });
+})();
+</script>
 
 <div id="hud" hidden>
   <div class="hud-marchio"><img src="/lounge-3d/emblemi/LOGO-piccolo.webp" alt=""><span>NYFURION <b>LOUNGE</b></span><i>Preview</i><em id="online-conta" hidden></em></div>
@@ -170,6 +234,7 @@
       <p class="scheda-effetto"></p>
       <div class="scheda-regno"><b>In the Kingdom</b><p></p></div>
       <div class="scheda-azioni">
+        <button id="scheda-lascia" class="pillola oro" type="button" hidden>Drop it <kbd>E</kbd></button>
         <button id="scheda-compra" class="pillola oro" hidden>Add to basket</button>
         <button id="scheda-chiudi" class="pillola">Back to the lounge <kbd>E</kbd></button>
       </div>

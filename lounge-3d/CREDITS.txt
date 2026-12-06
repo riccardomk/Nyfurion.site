@@ -1,0 +1,75 @@
+NYFURION LOUNGE - CREDITS AND LICENSES
+======================================
+
+Everything in the Nyfurion Lounge that was not made by Nyfurion is listed here, with its licence.
+Cards, card art, logos, the Nyfurion name, characters, story and lore are (c) Nyfurion, all rights reserved.
+Bottle labels and drink names are invented for the Lounge (House of Nyfurion): no real brand is shown.
+All sounds are synthesised in the browser by the Lounge itself: no audio files from third parties.
+
+
+3D MODELS
+---------
+Poly Haven (https://polyhaven.com) - CC0 1.0 Universal (public domain): free for any use, including commercial,
+no attribution required. Credited here anyway, with thanks:
+  anthurium_botany_01, antique_ceramic_vase_01, ArmChair_01, bar_chair_round_01, Barrel_01
+  book_encyclopedia_set_01, brass_candleholders, brass_diya_lantern, brass_goblets, brass_vase_01
+  brass_vase_03, bronze_whale_statue, bull_head, caged_hanging_light, calathea_orbifolia_01
+  carved_wooden_elephant, CashRegister_01, ceramic_vase_01, ceramic_vase_03, Chandelier_01
+  Chandelier_02, Chandelier_03, chess_set, chinese_armchair, chinese_cabinet, chinese_chandelier
+  chinese_commode, chinese_console_table, chinese_screen_panels, chinese_sofa, chinese_stool
+  chinese_tea_table, ClassicConsole_01, ClassicNightstand_01, coffee_table_round_01, CoffeeTable_01
+  concrete_cat_statue, dartboard, desk_lamp_arm_01, dining_chair_02, dining_table, drawer_cabinet
+  folding_wooden_stool, food_lime_01, gallinera_chair, gallinera_table, gothic_coffee_table
+  gothic_statue, GothicCabinet_01, GothicCommode_01, GreenChair_01, hanging_industrial_lamp
+  horse_head, horse_statue_01, industrial_coffee_table, katana_stand_01, Lantern_01
+  lantern_chandelier_01, lemon, lion_head, mantel_clock_01, marble_bust_01, mid_century_lounge_chair
+  modern_arm_chair_01, modern_ceiling_lamp_01, modern_coffee_table_01, modern_coffee_table_02
+  modern_wooden_cabinet, ornate_mirror_01, Ottoman_01, pachira_aquatica_01, painted_wooden_sofa
+  planter_box_01, potted_plant_01, potted_plant_02, potted_plant_04, Rockingchair_01
+  round_wooden_table_01, round_wooden_table_02, scandinavian_masonry_heater, Shelf_01, side_table_01
+  side_table_tall_01, small_wooden_table_01, Sofa_01, sofa_02, sofa_03, standing_chalkboard_01
+  steel_frame_shelves_03, treasure_chest, vintage_cabinet_01, vintage_day_bed
+  vintage_grandfather_clock_01, vintage_oil_lamp, vintage_wooden_drawer_01, wall_clock
+  wine_barrel_01, wine_bottles_01, wooden_barrels_01, wooden_bookshelf_worn, wooden_candlestick
+  wooden_display_shelves_01, wooden_lantern_01, wooden_stool_01, wooden_stool_02, WoodenChair_01
+  WoodenTable_02
+
+Golden fox companion - "Fox" from the Khronos glTF Sample Assets
+(https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox):
+  model by PixelMannen - CC0 1.0
+  rig and animation by @tomkranis (https://sketchfab.com/tomkranis) - CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Converted to glTF by @AsoboStudio and @scurest.
+
+Mannequin "X Bot" and the character "Siren" - Mixamo (https://www.mixamo.com), Adobe.
+  Free to use royalty-free in personal, commercial and non-profit projects under the Adobe General Terms of Use;
+  the character files are not offered for download as standalone assets.
+
+
+TEXTURES
+--------
+Poly Haven - CC0 1.0 Universal:
+  black_oak_veneer, black_walnut_veneer_01, brown_leather, grey_plaster_02, herringbone_parquet
+  marble_01, mocha_oak_veneer, painted_plaster_wall, plastered_wall_02, poly_wool_herringbone
+  quatrefoil_jacquard_fabric, smoked_walnut_veneer, smooth_concrete_floor, terrazzo_tiles
+  velour_velvet, white_oak_veneer, wood_floor_deck
+  "marmo_nero" (black marble) is made by the Lounge from Poly Haven "marble_01" (CC0): inverted and darkened.
+  "damasco_neutro" (damask) is made by the Lounge from Poly Haven "quatrefoil_jacquard_fabric" (CC0), in grey.
+
+
+FONTS
+-----
+  Cinzel (Natanael Gama), Cormorant (Christian Thalmann), Inter (Rasmus Andersson), Space Grotesk (Florian Karsten)
+    - SIL Open Font License 1.1 (https://openfontlicense.org)
+  Satoshi, Panchang (Indian Type Foundry, via Fontshare) - ITF Free Font License (free for commercial use)
+    (https://www.fontshare.com/licenses/itf-ffl)
+
+
+SOFTWARE
+--------
+  three.js r170 - MIT License - Copyright (c) 2010-2024 three.js authors (https://github.com/mrdoob/three.js)
+  meshoptimizer decoder - MIT License - Copyright (c) 2016-2024 Arseny Kapoulkine
+  Firebase JavaScript SDK - Apache License 2.0 - Copyright Google LLC
+  React, React DOM - MIT License - Copyright (c) Meta Platforms, Inc. and affiliates
+  Vite, glTF-Transform (build tools) - MIT License
+
+MIT License text: https://opensource.org/license/mit  -  Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
