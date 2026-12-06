@@ -39,6 +39,7 @@ Golden fox companion - "Fox" from the Khronos glTF Sample Assets
   model by PixelMannen - CC0 1.0
   rig and animation by @tomkranis (https://sketchfab.com/tomkranis) - CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Converted to glTF by @AsoboStudio and @scurest.
+  Changes made for the Lounge: the original texture is replaced by a gold metal material and the model is rescaled.
 
 Mannequin "X Bot" and the character "Siren" - Mixamo (https://www.mixamo.com), Adobe.
   Free to use royalty-free in personal, commercial and non-profit projects under the Adobe General Terms of Use;
@@ -72,4 +73,5 @@ SOFTWARE
   React, React DOM - MIT License - Copyright (c) Meta Platforms, Inc. and affiliates
   Vite, glTF-Transform (build tools) - MIT License
 
-MIT License text: https://opensource.org/license/mit  -  Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+The complete licence texts (MIT, Apache 2.0, ISC, BSD, 0BSD of every bundled library and the SIL Open Font License 1.1
+with the font copyrights) are in THIRD-PARTY-LICENSES.txt, next to this file.
