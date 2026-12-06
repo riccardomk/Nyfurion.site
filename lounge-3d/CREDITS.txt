@@ -4,7 +4,8 @@ NYFURION LOUNGE - CREDITS AND LICENSES
 Everything in the Nyfurion Lounge that was not made by Nyfurion is listed here, with its licence.
 Cards, card art, logos, the Nyfurion name, characters, story and lore are (c) Nyfurion, all rights reserved.
 Bottle labels and drink names are invented for the Lounge (House of Nyfurion): no real brand is shown.
-All sounds are synthesised in the browser by the Lounge itself: no audio files from third parties.
+All sound effects are synthesised in the browser by the Lounge itself. The only audio files from third parties are
+the music tracks of the Lounge radio, listed below with their licence.
 
 
 3D MODELS
@@ -55,6 +56,42 @@ Poly Haven - CC0 1.0 Universal:
   velour_velvet, white_oak_veneer, wood_floor_deck
   "marmo_nero" (black marble) is made by the Lounge from Poly Haven "marble_01" (CC0): inverted and darkened.
   "damasco_neutro" (damask) is made by the Lounge from Poly Haven "quatrefoil_jacquard_fabric" (CC0), in grey.
+
+
+MUSIC (the Lounge radio)
+------------------------
+Every track of the four radio channels is by Kevin MacLeod (https://incompetech.com), licensed under
+Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Commercial use is allowed with
+this attribution. Changes made for the Lounge: re-encoded to AAC 96 kbps, loudness levelled, a short fade-in.
+The title and the credit of the track that is playing are shown in the radio panel.
+
+  Lounge Jazz:
+    "Bossa Antigua" Kevin MacLeod (incompetech.com)
+    "Backbay Lounge" Kevin MacLeod (incompetech.com)
+    "Night in Venice" Kevin MacLeod (incompetech.com)
+    "Airport Lounge" Kevin MacLeod (incompetech.com)
+    "Cool Vibes" Kevin MacLeod (incompetech.com)
+  Piano Bar:
+    "Gymnopedie No. 1" Kevin MacLeod (incompetech.com)
+    "Gymnopedie No. 2" Kevin MacLeod (incompetech.com)
+    "Gymnopedie No. 3" Kevin MacLeod (incompetech.com)
+    "Fresh Air" Kevin MacLeod (incompetech.com)
+    "Promises to Keep" Kevin MacLeod (incompetech.com)
+  Night Chill:
+    "Late Night Radio" Kevin MacLeod (incompetech.com)
+    "Mana Two - Part 1" Kevin MacLeod (incompetech.com)
+    "Limit 70" Kevin MacLeod (incompetech.com)
+    "Sincerely" Kevin MacLeod (incompetech.com)
+    "Soaring" Kevin MacLeod (incompetech.com)
+  The Kingdom:
+    "Skye Cuillin" Kevin MacLeod (incompetech.com)
+    "Reign" Kevin MacLeod (incompetech.com)
+    "Our Story Begins" Kevin MacLeod (incompetech.com)
+    "Thaxted (Holst)" Kevin MacLeod (incompetech.com)
+    "Second Coming - no percussion" Kevin MacLeod (incompetech.com)
+  Licensed under Creative Commons: By Attribution 4.0 License - http://creativecommons.org/licenses/by/4.0/
+  "Gymnopedie" No. 1-3: composition by Erik Satie (1888, public domain), performance and recording by Kevin MacLeod.
+  "Thaxted": composition by Gustav Holst (1921, public domain), arrangement and recording by Kevin MacLeod.
 
 
 FONTS

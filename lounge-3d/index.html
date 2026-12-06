@@ -46,9 +46,9 @@
   setTimeout(function () { mostra('The lounge is taking too long to load.', 'If it stays like this, press Try again.'); }, 60000);
 })();
 </script>
-  <script type="module" crossorigin src="/lounge-3d/assets/lounge-BwK3UUmJ.js"></script>
+  <script type="module" crossorigin src="/lounge-3d/assets/lounge-C1-ASY8D.js"></script>
   <link rel="modulepreload" crossorigin href="/lounge-3d/assets/preload-helper-C3WzG6IV.js">
-  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-CVg0VjPb.css">
+  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-bVI_y3DQ.css">
 </head>
 <body>
 <canvas id="scena"></canvas>
@@ -212,16 +212,21 @@
     </button>
   </div>
   </div>
-  <div id="chat" class="chat">
+  <div id="chat" class="chat" data-canale="qui">
     <div class="chat-righe"></div>
+    <div class="chat-canali" role="tablist" aria-label="Chat">
+      <button type="button" data-canale="qui" class="on" role="tab"><span>Here</span><b class="chat-zona">The Lounge</b></button>
+      <button type="button" data-canale="amici" role="tab"><span>Friends</span><i class="chat-nuovi" hidden></i></button>
+      <small><kbd>Tab</kbd> switch</small>
+    </div>
     <form class="chat-scrivi" autocomplete="off">
-      <input maxlength="200" placeholder="Say something to the visitors…" spellcheck="false">
+      <input maxlength="200" placeholder="Say something to everyone in The Lounge…" spellcheck="false">
       <button type="submit" class="pillola oro">Send</button>
     </form>
     <button type="button" class="chat-apri"><kbd>Enter</kbd> Chat with the visitors</button>
   </div>
   <button id="azione" class="azione" hidden><kbd>E</kbd><span></span></button>
-  <p id="suggerimento" class="suggerimento">WASD walk · Shift run · Mouse look · E interact · P photo · 1-4 emotes · C fox · Enter chat</p>
+  <p id="suggerimento" class="suggerimento">WASD walk · Shift run · Mouse look · E interact · P photo · 1-4 emotes · C fox · N music · Enter chat</p>
 </div>
 
 <div id="scheda" class="scheda" hidden>
@@ -288,6 +293,21 @@
   <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" fill="currentColor"/><path d="M15.5 8.6a4.6 4.6 0 0 1 0 6.8M18 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12.5 5v14l-4.9-4.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
 </button>
+<div id="radio" class="radio">
+  <button class="radio-tasto" type="button" title="Music (N)" aria-label="Music" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.4V6.3l10-2.1v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="6.7" cy="17.5" r="2.3" fill="currentColor"/><circle cx="16.7" cy="15.3" r="2.3" fill="currentColor"/></svg>
+    <i class="radio-onde" aria-hidden="true"><b></b><b></b><b></b></i>
+  </button>
+  <div class="radio-pannello" hidden>
+    <p class="radio-occhiello">Lounge radio</p>
+    <div class="radio-canali"></div>
+    <div class="radio-ora">
+      <div><b class="radio-titolo">Off</b><small class="radio-credito"></small></div>
+      <button class="radio-avanti" type="button" title="Next track" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l9 6-9 6zM16 6h2.4v12H16z" fill="currentColor"/></svg></button>
+    </div>
+    <label class="radio-volume"><span>Volume</span><input type="range" min="0" max="100" step="1" aria-label="Music volume"></label>
+  </div>
+</div>
 <div id="velocita" class="velocita" title="Walking speed ( [ and ] )"><span>Speed</span><button class="meno" aria-label="Slower">−</button><b>1.0×</b><button class="piu" aria-label="Faster">+</button></div>
 <div id="luminosita" class="velocita luminosita" title="Brightness"><span>Light</span><button class="meno" aria-label="Darker">−</button><b>100%</b><button class="piu" aria-label="Brighter">+</button></div>
 <div id="tour" class="velocita tour-pill" title="Video tour: the character walks the whole floor by itself (Esc stops)" hidden><span>Video tour</span><button class="piu" aria-label="Start the video tour">▶</button></div>
