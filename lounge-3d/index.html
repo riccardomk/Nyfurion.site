@@ -46,9 +46,9 @@
   setTimeout(function () { mostra('The lounge is taking too long to load.', 'If it stays like this, press Try again.'); }, 60000);
 })();
 </script>
-  <script type="module" crossorigin src="/lounge-3d/assets/lounge-C1-ASY8D.js"></script>
+  <script type="module" crossorigin src="/lounge-3d/assets/lounge-CcQdYuL6.js"></script>
   <link rel="modulepreload" crossorigin href="/lounge-3d/assets/preload-helper-C3WzG6IV.js">
-  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-bVI_y3DQ.css">
+  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-DEAJ0OlC.css">
 </head>
 <body>
 <canvas id="scena"></canvas>
@@ -306,6 +306,14 @@
       <button class="radio-avanti" type="button" title="Next track" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l9 6-9 6zM16 6h2.4v12H16z" fill="currentColor"/></svg></button>
     </div>
     <label class="radio-volume"><span>Volume</span><input type="range" min="0" max="100" step="1" aria-label="Music volume"></label>
+    <p class="radio-occhiello radio-t-amb">Ambience</p>
+    <div class="radio-amb">
+      <label><input type="checkbox" data-amb="acqua"><span>Waterfalls &amp; fountains</span></label>
+      <label><input type="checkbox" data-amb="pioggia"><span>Rain</span></label>
+      <label><input type="checkbox" data-amb="fuoco"><span>Fireplace</span></label>
+      <label><input type="checkbox" data-amb="sala"><span>Room tone</span></label>
+    </div>
+    <small class="radio-amb-nota">Footsteps, cards and music always stay on.</small>
   </div>
 </div>
 <div id="velocita" class="velocita" title="Walking speed ( [ and ] )"><span>Speed</span><button class="meno" aria-label="Slower">−</button><b>1.0×</b><button class="piu" aria-label="Faster">+</button></div>
@@ -340,6 +348,8 @@
     <div class="lg-elenco lg-on"></div>
     <h3 class="cp-sezione lg-t-off">Not in the lounge</h3>
     <div class="lg-elenco lg-off"></div>
+    <h3 class="cp-sezione lg-t-bloccati" hidden>Blocked</h3>
+    <div class="lg-elenco lg-bloccati"></div>
     <p class="cp-nota lg-nota">Sessions hold up to 16 people, across the shop and every floor. When one is full, new visitors open the next one. Accepting an invite moves your friend into your session.</p>
   </aside>
 </div>
