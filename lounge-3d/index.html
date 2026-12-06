@@ -6,6 +6,28 @@
 <meta name="theme-color" content="#232427">
 <title>Nyfurion Lounge</title>
 <script>
+// LA SCALA DELL'INTERFACCIA (6/12/2026): al 100% del browser la lounge deve avere le proporzioni che Riccardo vede
+// al 67% (schermo 1536x864 logici). Pulsanti, pannelli e testi si rimpiccioliscono con CSS zoom come se la finestra
+// fosse larga 2280 e alta 1040; il 3D (canvas), le scritte sopra le teste e lo spacchettamento restano fuori.
+// Solo su PC con mouse e finestra larga almeno 1000: telefoni e finestre strette tengono la grafica di sempre.
+(function () {
+  var mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  function scala() {
+    var z = Math.min(innerWidth / 2280, innerHeight / 1040);
+    z = Math.max(0.6, Math.min(1, z));
+    if (!mouse.matches || innerWidth < 1000 || z > 0.97) z = 1;
+    z = Math.round(z * 1000) / 1000;
+    window.__scalaUI = z;
+    var h = document.documentElement;
+    h.style.setProperty('--scala-ui', String(z));
+    h.classList.toggle('ui-scalata', z < 1);
+  }
+  scala();
+  addEventListener('resize', scala);
+  if (mouse.addEventListener) mouse.addEventListener('change', scala);
+})();
+</script>
+<script>
 // SE IL CARICAMENTO SI FERMA, LO DICE SULLO SCHERMO (invece di restare per sempre su "Loading..."):
 // un errore mentre la lounge si prepara, oppure piu' di 60 secondi senza finire.
 (function () {
@@ -24,9 +46,9 @@
   setTimeout(function () { mostra('The lounge is taking too long to load.', 'If it stays like this, press Try again.'); }, 60000);
 })();
 </script>
-  <script type="module" crossorigin src="/lounge-3d/assets/lounge-BYcwZBfz.js"></script>
+  <script type="module" crossorigin src="/lounge-3d/assets/lounge-yNDVIO_a.js"></script>
   <link rel="modulepreload" crossorigin href="/lounge-3d/assets/preload-helper-C3WzG6IV.js">
-  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-JxWgzr8-.css">
+  <link rel="stylesheet" crossorigin href="/lounge-3d/assets/lounge-D0e6lcEV.css">
 </head>
 <body>
 <canvas id="scena"></canvas>
