@@ -330,6 +330,25 @@
     #wallet-badge span { font-family: monospace; color: var(--gold); }
 
     /* ── Benvenuto + File grid ── */
+    /* (9/12) grado per anzianita', segno NEW, programma Enter the Kingdom */
+    #aw-grado { display: inline-block; margin-top: 16px; padding: 6px 15px; border: 1px solid rgba(201, 163, 101, 0.5); border-radius: 999px;
+      font-family: 'Satoshi', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A365; }
+    #aw-grado.g-silver { color: #E4E7EB; border-color: rgba(228, 231, 235, 0.55); background: rgba(228, 231, 235, 0.06); }
+    #aw-grado.g-gold { color: #F3DFAE; border-color: #C9A365; background: rgba(201, 163, 101, 0.13); box-shadow: 0 0 20px rgba(201, 163, 101, 0.28); }
+    .file-card.nuovo { border-color: rgba(201, 163, 101, 0.75); box-shadow: 0 0 22px rgba(201, 163, 101, 0.18); }
+    .fc-new { position: absolute; top: 10px; right: 10px; z-index: 2; padding: 3px 10px; border-radius: 999px; background: #C9A365; color: #232427;
+      font-family: 'Satoshi', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; box-shadow: 0 0 14px rgba(201, 163, 101, 0.55); }
+    #regno { position: relative; z-index: 1; max-width: 700px; margin: 64px auto 8px; padding: 0 16px; text-align: center; }
+    #regno .rg-eyebrow { font-family: 'Satoshi', sans-serif; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--energy); margin-bottom: 12px; text-shadow: 0 0 16px rgba(0, 109, 123, 0.35); }
+    #regno h3 { font-family: 'Panchang', sans-serif; font-size: clamp(1.1rem, 2.3vw, 1.5rem); font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: #EDEDED; }
+    #regno h3 b { color: var(--gold); font-weight: 500; }
+    #regno .rg-rule { width: 70px; height: 2px; margin: 16px auto 0; border-radius: 2px; background: linear-gradient(90deg, rgba(201, 163, 101, 0), var(--gold), rgba(201, 163, 101, 0)); }
+    #regno p { margin-top: 16px; color: #ACACAD; font-size: 0.86rem; font-weight: 300; line-height: 1.75; letter-spacing: 0.03em; }
+    #regno-stato { margin-top: 20px; font-family: 'Satoshi', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(237, 237, 237, 0.55); }
+    #regno-stato.dentro { color: #F3DFAE; text-shadow: 0 0 18px rgba(201, 163, 101, 0.45); }
+    #regno-lista { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    #regno-lista li { padding: 6px 13px; border: 1px solid rgba(201, 163, 101, 0.35); border-radius: 3px; font-family: 'Satoshi', sans-serif; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #C9A365; }
     #assets-welcome {
       display: none;
       position: relative; z-index: 1;
@@ -374,6 +393,7 @@
       width: 100%;
       max-width: 960px;
     }
+    .file-card { position: relative; }
     .file-card {
       background: rgba(35, 36, 39, 0.8);
       border: 1px solid var(--border);
@@ -897,8 +917,18 @@
     <h2>Welcome, <b>Holder</b> — the journey begins</h2>
     <div class="aw-rule"></div>
     <p>These assets belong to you alone. Click any piece to collect it.</p>
+    <div id="aw-grado" hidden></div>
   </div>
   <div id="file-grid"></div>
+  <section id="regno" hidden>
+    <div class="rg-eyebrow">The Holder Program</div>
+    <h3>Enter the <b>Kingdom</b></h3>
+    <div class="rg-rule"></div>
+    <p>With every new series of cards, Nyfurion chooses characters from the holders' villas to enter the Kingdom.
+    When a character is chosen, its holder receives the 1/1 holder edition: a 3D printable card that exists only for them.</p>
+    <div id="regno-stato"></div>
+    <ul id="regno-lista" hidden></ul>
+  </section>
 
   <!-- ═══ VAULT ROOM 3D ═══ -->
   <style>
@@ -922,6 +952,10 @@
       text-transform:uppercase; pointer-events:none;
     }
     #vr-title b { color:#C9A365; }
+    #vr-grado { position:absolute; top:44px; left:24px; z-index:2; pointer-events:none; padding:4px 11px; border:1px solid rgba(201, 163, 101, 0.5); border-radius:999px;
+      background:rgba(35, 36, 39, 0.7); font-family:'Satoshi', sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#C9A365; }
+    #vr-grado.g-silver { color:#E4E7EB; border-color:rgba(228, 231, 235, 0.55); }
+    #vr-grado.g-gold { color:#F3DFAE; border-color:#C9A365; box-shadow:0 0 16px rgba(201, 163, 101, 0.3); }
     /* 8/12/2026 — i 5 regali per l'holder: tasti foto e musica, porte d'ingresso, benvenuto, visore delle opere */
     #vr-bar { position:absolute; top:18px; right:168px; z-index:3; display:flex; gap:8px; }
     #vr-bar button, .vrv-btn button {
@@ -1103,6 +1137,7 @@
   </style>
   <div id="vault-room" translate="no">
     <div id="vr-title">NYFURION <span id="vr-luogo">VILLA PRIME</span> — <b id="vr-token"></b></div>
+    <div id="vr-grado" hidden></div>
     <button id="vr-exit">✕ Exit Room</button>
     <div id="vr-crosshair"></div>
     <div id="vr-hint">Click inside the villa to take control · WASD to move</div>
@@ -1179,6 +1214,49 @@
     // ─── Config ───────────────────────────────────────────────────────────────
     // Le fetch aggiungono già /api/... — la base NON deve contenere /api
     const WORKER_BASE = 'https://nyfurion.com';
+
+    // (9/12) GRADO PER ANZIANITA' dalla data on-chain holderSince: Holder -> Silver dopo 3 mesi -> Keeper (oro) dopo un anno
+    function gradoHolder(iso) {
+      const t = Date.parse(iso || ''); if (isNaN(t)) return null;
+      const giorni = Math.max(0, Math.floor((Date.now() - t) / 86400000));
+      if (giorni >= 365) return { id: 'gold', giorni, prossimo: null };
+      if (giorni >= 91) return { id: 'silver', giorni, prossimo: { nome: 'Keeper', tra: 365 - giorni } };
+      return { id: 'holder', giorni, prossimo: { nome: 'Silver rank', tra: 91 - giorni } };
+    }
+    function testoGrado(gr) {
+      if (!gr) return '';
+      if (gr.id === 'gold') return '◆ Keeper · Gold rank';
+      const tra = gr.prossimo.tra + (gr.prossimo.tra === 1 ? ' day' : ' days');
+      return gr.id === 'silver' ? '◆ Silver rank · Keeper in ' + tra : 'Holder · ' + gr.prossimo.nome + ' in ' + tra;
+    }
+    // (9/12) NEW: i file con "added" (YYYY-MM-DD in archive.json) degli ultimi 30 giorni
+    const NUOVO_GIORNI = 30;
+    function eNuovo(f) { const t = Date.parse((f && f.added) || ''); return !isNaN(t) && Date.now() - t < NUOVO_GIORNI * 86400000; }
+    // (9/12) ENTER THE KINGDOM: i personaggi degli holder scelti da Riccardo, serie per serie (i dati li da' SOLO lui)
+    //   { token: 98, carta: 'NYV', serie: 'Series 1' }
+    const REGNO_ENTRATI = [];
+    async function mostraGradoERegno(tokenId) {
+      const id = Number(tokenId);
+      const rg = document.getElementById('regno');
+      if (rg) {
+        const e = REGNO_ENTRATI.find((x) => x.token === id);
+        const st = document.getElementById('regno-stato');
+        st.textContent = e ? '✦ Your character has entered the Kingdom' + (e.carta ? ' as ' + e.carta : '') + ' · your 1/1 holder edition is in your archive'
+                           : 'Your character could be the next to enter';
+        st.classList.toggle('dentro', !!e);
+        const lista = document.getElementById('regno-lista');
+        lista.replaceChildren(...REGNO_ENTRATI.map((x) => { const li = document.createElement('li'); li.textContent = 'Villa #' + String(x.token).padStart(3, '0') + (x.carta ? ' · ' + x.carta : ''); return li; }));
+        lista.hidden = !REGNO_ENTRATI.length;
+        rg.hidden = false;
+      }
+      const aw = document.getElementById('aw-grado');
+      if (!aw || typeof wallet !== 'string' || !sessionToken) return;
+      try {
+        const r = await fetch(WORKER_BASE + '/api/holder-info', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ wallet, tokenId: id, sessionToken }) });
+        const j = r.ok ? await r.json() : null, gr = j && gradoHolder(j.holderSince);
+        if (gr) { aw.className = 'g-' + gr.id; aw.textContent = testoGrado(gr); aw.hidden = false; }
+      } catch (e) {}
+    }
 
     const CLAIM_CONTRACT_ADDRESS = '0xdF2c679F5b40373016FCE49702f1f354689E4007';
     const CLAIM_ABI = [
@@ -1597,15 +1675,15 @@
       FILE_URL_CACHE[fileKey] = u;
       return u;
     }
-    const isImageFile = (f) => /\.(png|jpe?g)$/i.test(f.key);
+    const isImageFile = (f) => /\.(png|jpe?g|webp)$/i.test(f.key);
 
     // ─── Render file cards: le immagini VERE come anteprima ──────────────────
     function renderFileGrid(archive, tokenId) {
       fileGrid.innerHTML = '';
       if (!archive.files || archive.files.length === 0) return;
-      for (const file of archive.files) {
+      for (const file of [...archive.files].sort((a, b) => eNuovo(b) - eNuovo(a))) {
         const card = document.createElement('div');
-        card.className = 'file-card';
+        card.className = 'file-card' + (eNuovo(file) ? ' nuovo' : '');
         if (isImageFile(file)) {
           card.innerHTML = `
             <div class="fc-thumb"><span class="fc-badge">${file.type}</span></div>
@@ -1622,12 +1700,14 @@
             <div class="fc-caption"><span class="fc-label">${file.label}</span><span class="fc-hint">Collect</span></div>
           `;
         }
+        if (eNuovo(file)) card.insertAdjacentHTML('beforeend', '<span class="fc-new">New</span>');
         card.addEventListener('click', () => downloadFile(tokenId, file));
         fileGrid.appendChild(card);
       }
       const wel = document.getElementById('assets-welcome');
       if (wel) wel.style.display = 'block';
       fileGrid.style.display = 'grid';
+      mostraGradoERegno(tokenId);
     }
 
     // ─── Download file ────────────────────────────────────────────────────────
@@ -1823,6 +1903,13 @@
     // ⛓ LE DATE VERE DALLA BLOCKCHAIN (8/12): /api/holder-info riverifica la proprietà (ownerOf sul contratto della collezione)
     //    e risponde con holderSince (quando il token è arrivato in QUESTO wallet) e il claim dell'archivio sul secondo contratto
     let infoHolder = null, infoOra = 0;
+    let nuoviNelCaveau = 0;                                   // (9/12) file NEW di questo token, per il benvenuto
+    const gradoEl = document.getElementById('vr-grado');
+    function mostraGradoHud() {                               // (9/12) l'etichetta del grado sotto il titolo
+      const gr = infoHolder && gradoHolder(infoHolder.holderSince);
+      if (!gr) { gradoEl.hidden = true; return; }
+      gradoEl.className = 'g-' + gr.id; gradoEl.textContent = testoGrado(gr); gradoEl.hidden = false;
+    }
     function caricaInfoHolder(id) {
       if (typeof wallet !== 'string' || typeof sessionToken !== 'string' || !sessionToken) return Promise.resolve(null);
       return fetch(WORKER_BASE + '/api/holder-info', {
@@ -1876,7 +1963,8 @@
         } else if (da) col('H O L D E R   S I N C E', da, w / 2);
         else col('A R C H I V E   C L A I M E D', cl, w / 2);
       }
-      inciso('VERIFIED ON-CHAIN  ·  NYFURION X REBORN', 634, '500 22px Satoshi, sans-serif', 'rgba(42, 31, 16, 0.8)');
+      const grT = infoHolder && gradoHolder(infoHolder.holderSince);           // (9/12) il grado per anzianita'
+      inciso(grT && grT.id === 'gold' ? 'KEEPER  ·  GOLD RANK  ·  VERIFIED ON-CHAIN' : grT && grT.id === 'silver' ? 'SILVER RANK  ·  VERIFIED ON-CHAIN' : 'VERIFIED ON-CHAIN  ·  NYFURION X REBORN', 634, '500 22px Satoshi, sans-serif', 'rgba(42, 31, 16, 0.8)');
     }
     // TARGA-FINE
     let ridisegnaTarga = null, fileUfficiale = null;
@@ -2013,6 +2101,8 @@
           riga(-fh / 2 + 244);
           g.fillStyle = '#8a7a62'; g.font = '600 16px Satoshi, sans-serif'; g.fillText(spazia('Holder since'), 0, -fh / 2 + 278);
           g.fillStyle = '#23201b'; g.font = '600 32px Cinzel, Georgia, serif'; g.fillText(da, 0, -fh / 2 + 316);
+          const grB = gradoHolder(infoHolder.holderSince);                     // (9/12) il grado
+          if (grB && grB.id !== 'holder') { g.fillStyle = grB.id === 'gold' ? '#9a7434' : '#6f747b'; g.font = '700 15px Satoshi, sans-serif'; g.fillText(spazia(grB.id === 'gold' ? 'Keeper · Gold rank' : 'Silver rank'), 0, -fh / 2 + 348); }
         }
       });
       foglio(420, 800, 580, 330, 0.02, (fw, fh) => {                         // la serata
@@ -2687,8 +2777,9 @@
       voce('HOLDER SINCE', info.holderSince ? dataEN(info.holderSince) : '—', CX - 480, y0 + 170);
       voce('ARCHIVE CLAIMED', info.claimed ? (info.claimedAt ? dataEN(info.claimedAt) : 'Yes, on-chain') : 'Not claimed yet', CX + 480, y0 + 170);
       voce('VERIFIED', quando, CX - 480, y0 + 340);
-      voce('NETWORK', 'Ethereum Mainnet', CX + 480, y0 + 340);
-      voce('COLLECTION CONTRACT', '0x37176275788CFe00B355fF74575753D2E2E50203', CX, y0 + 510, '500 40px Satoshi, sans-serif', 1900);
+      const grC = gradoHolder(info.holderSince);                              // (9/12) il grado per anzianita'
+      voce('RANK', grC ? (grC.id === 'gold' ? 'Keeper · Gold' : grC.id === 'silver' ? 'Silver' : 'Holder') : '—', CX + 480, y0 + 340);
+      voce('COLLECTION CONTRACT  ·  ETHEREUM MAINNET', '0x37176275788CFe00B355fF74575753D2E2E50203', CX, y0 + 510, '500 40px Satoshi, sans-serif', 1900);
       g.fillStyle = rr; g.fillRect(CX - 520, 3108, 1040, 2);
       scrivi('Ownership verified on the Ethereum blockchain at the moment of issue.', CX, 3166, 'italic 500 40px "Cormorant Garamond", Georgia, serif', '#4a3a22');
       scrivi('Ownership follows the token: this certificate is valid while the token remains in the wallet above.', CX, 3218, 'italic 500 40px "Cormorant Garamond", Georgia, serif', '#4a3a22');
@@ -2772,7 +2863,8 @@
         setTimeout(() => { if (mia === sessione) introEl.classList.remove('su', 'aperta', 'ha-nome'); }, 2800);
         const club = luogoCorrente === 'club';
         document.getElementById('vr-benv-1').textContent = club ? 'THE PRIME CLUB' : NUM(tokenCorrente) + (nomeToken ? '  ·  ' + nomeToken.toUpperCase() : '');
-        document.getElementById('vr-benv-2').textContent = club ? 'Welcome, member ' + NUM(tokenCorrente) : 'Welcome home';
+        document.getElementById('vr-benv-2').textContent = club ? 'Welcome, member ' + NUM(tokenCorrente)
+          : (nuoviNelCaveau ? 'Welcome home  ·  ' + nuoviNelCaveau + (nuoviNelCaveau > 1 ? ' new files' : ' new file') + ' in your archive' : 'Welcome home');
         setTimeout(() => { if (mia === sessione && renderer) benvEl.classList.add('su'); }, 1800);
         setTimeout(() => { if (mia === sessione) benvEl.classList.remove('su'); }, 6800);
       }, Math.max(300, (minimo || 3000) - (performance.now() - introT0)));
@@ -3200,7 +3292,8 @@
       const sess = sessione, viva = () => sess === sessione && !!scene;
       tokenCorrente = tokenId; nomeToken = '';
       infoHolder = null; infoOra = 0; villaArredo = null; oraCielo = null; ridisegnaTarga = null; fileUfficiale = null; arredoEl.hidden = true;
-      caricaInfoHolder(tokenId).then(() => { if (ridisegnaTarga && renderer) ridisegnaTarga(); });
+      gradoEl.hidden = true; nuoviNelCaveau = 0;
+      caricaInfoHolder(tokenId).then(() => { if (ridisegnaTarga && renderer) ridisegnaTarga(); mostraGradoHud(); });
       ispeziona = null; sceneInsp = null; introWalk = false;
       const hash = document.createElement('span'); hash.className = 'h'; hash.textContent = '#';
       document.getElementById('vr-intro-num').replaceChildren(hash, String(tokenId).padStart(3, '0'));
@@ -3718,6 +3811,7 @@
 
       const LOADING = new THREE.MeshStandardMaterial({ color: 0x17151b, roughness: 0.9 });
       const quadro = (opt) => {
+        if (opt.file && opt.targa && eNuovo(opt.file)) opt.targa += '  ·  NEW';     // (9/12) arrivato da poco
         // opt: { file, x, y, z, ry, h, maxW, aspect, luce, targa, sotto, tex }
         let grp = null, artMat = null, art = null;
         const costruisci = (aspect) => {
@@ -3913,6 +4007,7 @@
 
       // ── I FILE DEL TOKEN ──
       const files = (archive.files || []);
+      nuoviNelCaveau = files.filter(eNuovo).length;
       const isImg = (f) => /\.(png|jpe?g|webp)$/i.test(f.key);
       const nome = (f) => f.key.split('/').pop();
       const imgs = files.filter(isImg);

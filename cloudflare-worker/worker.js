@@ -50,7 +50,9 @@ const RATE_LIMITS = {
 };
 
 // Regex STRICT per fileKey — blocca qualsiasi path traversal
-const FILE_KEY_RE = /^token-(\d{3})\/(preview|image-extra-\d{2}|character-sheet|lore|license|card|card-3d|model|archive|ref-[a-z0-9-]{1,40})\.(jpg|jpeg|png|pdf|json|glb|stl)$/;
+// (9/12/2026) + holder-card (la carta 3D 1/1 di Enter the Kingdom) ed extra-* (i file nuovi che arrivano con la storia),
+//   + webp/mp4/3mf/zip. La chiave resta legata al numero del token e il file si da' solo a chi lo possiede.
+const FILE_KEY_RE = /^token-(\d{3})\/(preview|image-extra-\d{2}|character-sheet|lore|license|card|card-3d|model|archive|ref-[a-z0-9-]{1,40}|holder-card(?:-[a-z0-9-]{1,20})?|extra-[a-z0-9-]{1,40})\.(jpg|jpeg|png|webp|pdf|json|glb|stl|3mf|mp4|zip)$/;
 
 // ─── Origins permesse ─────────────────────────────────────────────────────────
 const ALLOWED_ORIGINS = [
@@ -815,6 +817,10 @@ function guessContentType(key) {
   if (key.endsWith('.json'))                         return 'application/json';
   if (key.endsWith('.glb'))                          return 'model/gltf-binary';
   if (key.endsWith('.stl'))                          return 'model/stl';
+  if (key.endsWith('.webp'))                         return 'image/webp';
+  if (key.endsWith('.3mf'))                          return 'model/3mf';
+  if (key.endsWith('.mp4'))                          return 'video/mp4';
+  if (key.endsWith('.zip'))                          return 'application/zip';
   return 'application/octet-stream';
 }
 
