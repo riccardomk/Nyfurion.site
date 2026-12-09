@@ -34,9 +34,9 @@ import { keccak_256 } from '@noble/hashes/sha3';
 
 // ─── ABI selectors ────────────────────────────────────────────────────────────
 // Verifica con: cast sig "ownerOf(uint256)"           → 0x6352211e
-//               cast sig "canAccess(uint256,address)" → 0x97a1f4f0
+//               cast sig "canAccess(uint256,address)" → 0xd5b2d1ed   (verificato sull'ABI del contratto)
 const SEL_OWNER_OF   = '0x6352211e';
-const SEL_CAN_ACCESS = '0x97a1f4f0';
+const SEL_CAN_ACCESS = '0xd5b2d1ed';   // canAccess(uint256,address) — prima c'era un selettore sbagliato e rispondeva sempre false (corretto l'8/12/2026)
 
 // ─── Costanti ─────────────────────────────────────────────────────────────────
 const NONCE_TTL_SEC  = 300;              // nonce valido 5 minuti
@@ -89,6 +89,8 @@ export default {
       if (url.pathname === '/api/verify-wallet' && request.method === 'POST') return handleVerifyWallet(request, env);
       if (url.pathname === '/api/my-tokens'     && request.method === 'POST') return handleMyTokens(request, env);
       if (url.pathname === '/api/check-access'  && request.method === 'POST') return handleCheckAccess(request, env);
+      if (url.pathname === '/api/holder-info'   && request.method === 'POST') return handleHolderInfo(request, env);
+      if (url.pathname === '/api/club-members'  && request.method === 'POST') return handleClubMembers(request, env);
       if (url.pathname === '/api/get-file'      && request.method === 'POST') return handleGetFile(request, env);
       if (url.pathname === '/api/villa'         && request.method === 'POST') return handleVilla(request, env);
       return makeJson({ error: 'Not found' }, 404, request);
@@ -298,6 +300,143 @@ async function handleCheckAccess(request, env) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// POST /api/holder-info  { wallet, tokenId, sessionToken }   (8/12/2026)
+// Le date VERE per la targa e il certificato del caveau, lette dalla blockchain e solo per l'holder verificato:
+//  - holderSince: quando il token è arrivato in QUESTO wallet = l'ultimo Transfer verso di lui sul contratto
+//                 della collezione (NyfurionXReborn, OLD_CONTRACT). Se lo possiede ancora, da lì non è più uscito.
+//  - claimed / claimedAt: il claim dell'archivio sul secondo contratto (NyfurionHolderArchiveClaim, CLAIM_CONTRACT),
+//                 che usa il primo come fonte della proprietà: canAccess = owner attuale + ha claimato;
+//                 la data è il timestamp dell'evento ArchiveClaimed(tokenId, holder, timestamp).
+// Niente eth_getLogs su Alchemy (piano gratuito = 10 blocchi): i trasferimenti dall'API Transfers di Alchemy,
+// riserva ed eventi dal log pubblico di Blockscout. Risultato tenuto 6 ore in KV.
+// ─────────────────────────────────────────────────────────────────────────────
+async function handleHolderInfo(request, env) {
+  const body = await parseBody(request);
+  if (!body) return makeJson({ error: 'Invalid body' }, 400, request);
+
+  const { wallet, tokenId, sessionToken } = body;
+  if (!isValidAddress(wallet) || tokenId === undefined || !sessionToken) {
+    return makeJson({ error: 'Invalid parameters' }, 400, request);
+  }
+
+  const sessionWallet = await verifySessionToken(sessionToken, env);
+  if (!sessionWallet || sessionWallet !== wallet.toLowerCase()) {
+    return makeJson({ error: 'Session invalid or expired' }, 401, request);
+  }
+
+  const tokenIdNum = parseTokenId(tokenId);
+  if (tokenIdNum === null) return makeJson({ error: 'Invalid tokenId' }, 400, request);
+
+  const me = wallet.toLowerCase();
+  const [isOwner, claimed] = await Promise.all([
+    checkOwnerOf(tokenIdNum, me, env),
+    checkCanAccess(tokenIdNum, me, env),
+  ]);
+  if (!isOwner) return makeJson({ error: 'Access denied' }, 403, request);
+
+  const ck = `holder:${tokenIdNum}:${me}`;
+  try {
+    const c = await env.NONCE_KV.get(ck, 'json');
+    if (c && c.claimed === claimed) return makeJson({ tokenId: tokenIdNum, ...c }, 200, request);
+  } catch { /* si ricalcola */ }
+
+  const [holderSince, claimedAt] = await Promise.all([
+    findHolderSince(tokenIdNum, me, env).catch(() => null),
+    claimed ? findClaimedAt(tokenIdNum, me, env).catch(() => null) : Promise.resolve(null),
+  ]);
+  const out = { holderSince, claimed, claimedAt };
+  if (holderSince && (!claimed || claimedAt)) {
+    try { await env.NONCE_KV.put(ck, JSON.stringify(out), { expirationTtl: 6 * 3600 }); } catch { /* pazienza */ }
+  }
+  return makeJson({ tokenId: tokenIdNum, ...out }, 200, request);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// POST /api/club-members  { wallet, tokenId, sessionToken }   (8/12/2026)
+// Il MURO DEI MEMBRI del Prime Club (il salone comune degli holder, dietro una porta della Villa Prime):
+// le ville in cui chi le possiede ADESSO ha firmato l'archivio on-chain = evento ArchiveClaimed sul secondo
+// contratto (NyfurionHolderArchiveClaim) da parte dell'owner attuale (ownerOf sul primo) + canAccess vero.
+// Risponde solo numeri e date, MAI i portafogli. Lo chiede solo un holder verificato (sessione + ownerOf del
+// suo token). Il risultato è uguale per tutti: tenuto 30 minuti in KV (al massimo 48 scritture al giorno).
+// ─────────────────────────────────────────────────────────────────────────────
+async function handleClubMembers(request, env) {
+  const body = await parseBody(request);
+  if (!body) return makeJson({ error: 'Invalid body' }, 400, request);
+
+  const { wallet, tokenId, sessionToken } = body;
+  if (!isValidAddress(wallet) || tokenId === undefined || !sessionToken) {
+    return makeJson({ error: 'Invalid parameters' }, 400, request);
+  }
+
+  const sessionWallet = await verifySessionToken(sessionToken, env);
+  if (!sessionWallet || sessionWallet !== wallet.toLowerCase()) {
+    return makeJson({ error: 'Session invalid or expired' }, 401, request);
+  }
+
+  const tokenIdNum = parseTokenId(tokenId);
+  if (tokenIdNum === null) return makeJson({ error: 'Invalid tokenId' }, 400, request);
+  if (!await checkOwnerOf(tokenIdNum, wallet.toLowerCase(), env)) return makeJson({ error: 'Access denied' }, 403, request);
+
+  const ck = 'club:members';
+  try {
+    const c = await env.NONCE_KV.get(ck, 'json');
+    if (c && Array.isArray(c.signed)) return makeJson(c, 200, request);
+  } catch { /* si ricalcola */ }
+
+  let logs;
+  try { logs = await blockscoutLogs(env.CLAIM_CONTRACT, CLAIM_FROM_BLOCK, { topic0: TOPIC_ARCHIVE_CLAIMED }); }
+  catch {
+    // Blockscout chiuso (es. 429): si mostra l'ultima lettura completa, che resta valida 7 giorni
+    try {
+      const v = await env.NONCE_KV.get(ck + ':last', 'json');
+      if (v && Array.isArray(v.signed)) return makeJson(v, 200, request);
+    } catch { /* niente riserva */ }
+    return makeJson({ error: 'Chain data unavailable' }, 503, request);
+  }
+
+  // per ogni villa, l'ultima firma di ogni holder che l'ha firmata
+  const firme = new Map();
+  for (const l of logs) {
+    if (!l.topics || l.topics.length < 3) continue;
+    let id;
+    try { id = Number(BigInt(l.topics[1])); } catch { continue; }
+    if (!(id >= 1 && id <= MAX_TOKEN_ID)) continue;
+    const holder = '0x' + l.topics[2].slice(-40).toLowerCase();
+    const ts = l.data && l.data.length >= 66 ? parseInt(l.data.slice(2, 66), 16) : parseInt(l.timeStamp, 16);
+    if (!firme.has(id)) firme.set(id, new Map());
+    const m = firme.get(id);
+    m.set(holder, Math.max(m.get(holder) || 0, ts || 0));
+  }
+
+  // chi la possiede adesso, e se la sua firma vale ancora (canAccess) — a gruppi di 20, per non martellare l'RPC
+  const ids = [...firme.keys()].sort((a, b) => a - b);
+  const signed = [];
+  let incompleto = false;                        // se l'RPC sbaglia anche una sola villa, il risultato non si tiene in cache
+  for (let i = 0; i < ids.length; i += 20) {
+    const parte = await Promise.all(ids.slice(i, i + 20).map(async (id) => {
+      try {
+        const res = await ethCall(env.OLD_CONTRACT, SEL_OWNER_OF + encodeUint256(id), env.RPC_URL);
+        if (!res || res.length < 66) { incompleto = true; return null; }
+        const owner = '0x' + res.slice(-40).toLowerCase();
+        const ts = firme.get(id).get(owner);
+        if (!ts || !await checkCanAccess(id, owner, env)) return null;
+        return { tokenId: id, since: new Date(ts * 1000).toISOString() };
+      } catch { incompleto = true; return null; }
+    }));
+    for (const x of parte) if (x) signed.push(x);
+  }
+
+  const out = { total: MAX_TOKEN_ID, signed };
+  if (!incompleto) {
+    try {
+      await env.NONCE_KV.put(ck, JSON.stringify(out), { expirationTtl: 1800 });
+      await env.NONCE_KV.put(ck + ':last', JSON.stringify(out), { expirationTtl: 7 * 86400 });
+    } catch { /* pazienza */ }
+  }
+  return makeJson(out, 200, request);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // POST /api/get-file  { wallet, tokenId, fileKey, sessionToken }
 // ─────────────────────────────────────────────────────────────────────────────
 async function handleGetFile(request, env) {
@@ -433,6 +572,77 @@ async function checkCanAccess(tokenId, wallet, env) {
     if (!result || result.length < 66) return false;
     return BigInt(result) === 1n;
   } catch { return false; }
+}
+
+// ─── Le date on-chain del caveau (holder-info) ───────────────────────────────
+const TOPIC_TRANSFER        = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'; // Transfer(address,address,uint256)
+const TOPIC_ARCHIVE_CLAIMED = '0x4329973f4679732ccc4883637e321d2ed0c7ab9a034e62cc3983b4776300c36f'; // ArchiveClaimed(uint256,address,uint256)
+const NYFX_FROM_BLOCK  = 23141000;   // poco prima del mint della collezione (blocco 23141855, 14/08/2025)
+const CLAIM_FROM_BLOCK = 24979000;   // poco prima del deploy del contratto dei claim (blocco 24979453)
+const BLOCKSCOUT_API   = 'https://eth.blockscout.com/api';
+
+async function findHolderSince(tokenId, me, env) {
+  // 1) Alchemy Transfers API: i trasferimenti ERC721 verso il wallet, dal più recente (nessun limite di blocchi)
+  if (env.RPC_URL && env.RPC_URL.includes('alchemy.com/v2/')) {
+    try {
+      let pageKey = '';
+      for (let page = 0; page < 5; page++) {
+        const params = {
+          fromBlock: '0x' + NYFX_FROM_BLOCK.toString(16), toBlock: 'latest', toAddress: me,
+          contractAddresses: [env.OLD_CONTRACT], category: ['erc721'], withMetadata: true,
+          excludeZeroValue: false, maxCount: '0x3e8', order: 'desc',
+        };
+        if (pageKey) params.pageKey = pageKey;
+        const res = await fetch(env.RPC_URL, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'alchemy_getAssetTransfers', params: [params] }),
+        });
+        if (!res.ok) throw new Error(`alchemy ${res.status}`);
+        const j = await res.json();
+        if (j.error || !j.result) throw new Error('alchemy');
+        for (const t of (j.result.transfers || [])) {
+          const id = t.erc721TokenId ?? t.tokenId;
+          const ts = t.metadata && t.metadata.blockTimestamp;
+          if (id != null && ts && BigInt(id) === BigInt(tokenId)) {
+            const d = new Date(ts);
+            if (!isNaN(d)) return d.toISOString();
+          }
+        }
+        pageKey = j.result.pageKey || '';
+        if (!pageKey) break;
+      }
+    } catch { /* riserva sotto */ }
+  }
+  // 2) riserva: i log Transfer pubblici filtrati per destinatario e token
+  const logs = await blockscoutLogs(env.OLD_CONTRACT, NYFX_FROM_BLOCK,
+    { topic0: TOPIC_TRANSFER, topic2: '0x' + encodeAddress(me), topic3: '0x' + encodeUint256(tokenId) });
+  let best = 0;
+  for (const l of logs) best = Math.max(best, parseInt(l.timeStamp, 16) || 0);
+  return best ? new Date(best * 1000).toISOString() : null;
+}
+
+async function findClaimedAt(tokenId, me, env) {
+  const logs = await blockscoutLogs(env.CLAIM_CONTRACT, CLAIM_FROM_BLOCK,
+    { topic0: TOPIC_ARCHIVE_CLAIMED, topic1: '0x' + encodeUint256(tokenId), topic2: '0x' + encodeAddress(me) });
+  let best = 0;
+  for (const l of logs) {
+    // il timestamp scritto dal contratto (block.timestamp), oppure quello del blocco
+    const t = l.data && l.data.length >= 66 ? parseInt(l.data.slice(2, 66), 16) : parseInt(l.timeStamp, 16);
+    best = Math.max(best, t || 0);
+  }
+  return best ? new Date(best * 1000).toISOString() : null;
+}
+
+async function blockscoutLogs(address, fromBlock, topics) {
+  const q = new URLSearchParams({ module: 'logs', action: 'getLogs', fromBlock: String(fromBlock), toBlock: 'latest', address });
+  const ks = Object.keys(topics);
+  for (const k of ks) q.set(k, topics[k]);
+  for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) q.set(`topic${ks[i].slice(5)}_${ks[j].slice(5)}_opr`, 'and');
+  const res = await fetch(`${BLOCKSCOUT_API}?${q}`, { headers: { Accept: 'application/json', 'User-Agent': 'nyfurion-holder-archive' } });
+  if (!res.ok) throw new Error(`blockscout ${res.status}`);
+  const j = await res.json();
+  if (!Array.isArray(j.result)) throw new Error('blockscout');
+  return j.result;
 }
 
 // RPC pubblici di riserva: se il provider primario è giù, la porta resta aperta.
