@@ -562,18 +562,38 @@
       background: radial-gradient(circle, rgba(201, 163, 101, 0.16), rgba(0, 109, 123, 0.05) 45%, rgba(0,0,0,0) 70%);
       filter: blur(18px); transition: background 0.6s ease;
     }
-    .lk { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 24px 50px rgba(0,0,0,0.85)); }
-    .lk-ring-a, .lk-ring-b, .lk-scan { transform-box: fill-box; transform-origin: center; }
-    .lk-ring-a { animation: lkSpin 120s linear infinite; }
-    .lk-ring-b { animation: lkSpin 80s linear infinite reverse; }
+    .lk { width: 100%; height: 100%; display: block; overflow: visible; }
+    /* (9/12) la volpe ufficiale da sola, niente anelli: oro in rilievo (maschera sul logo + luce), raggi morbidi dietro,
+       polvere d'oro che sale, riga d'oro sotto. Da ferma e' UNA volpe intera; le due meta' compaiono solo quando si apre */
+    #lkFox { mask-type: alpha; }
     @keyframes lkSpin { to { transform: rotate(360deg); } }
-    .lk-runes { font-family: 'Satoshi', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 2px; fill: rgba(227, 207, 166, 0.78); }
-    .lk-scan { opacity: 0; transition: opacity 0.4s ease; }
-    .lk-pin { transition: transform 0.9s cubic-bezier(0.7,0,0.2,1) 0.1s, opacity 0.5s ease; }
-    .lk-half { transform-box: view-box; transform-origin: 200px 200px; transition: transform 1.3s cubic-bezier(0.7,0,0.2,1) 0.3s, opacity 0.9s ease 0.7s; }
-    .lk-logo-open { opacity: 0; transform-box: view-box; transform-origin: 200px 200px; transform: scale(0.6); transition: opacity 0.9s ease 1.3s, transform 1.2s cubic-bezier(0.2,0.8,0.2,1) 1.3s; filter: drop-shadow(0 0 1.5px rgba(30,18,0,0.95)) drop-shadow(0 2px 6px rgba(30,18,0,0.6)) drop-shadow(0 0 14px rgba(255,248,225,0.55)); }
-    .lk-emblem { filter: drop-shadow(0 0 5px rgba(255,255,255,0.25)); animation: lkBreath 4.5s ease-in-out infinite; }
-    @keyframes lkBreath { 50% { filter: drop-shadow(0 0 12px rgba(237, 237, 237, 0.6)); } }
+    .lk-rays {
+      position: absolute; inset: -22%; z-index: -1; pointer-events: none; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(246, 222, 160, 0.16) 0deg 0.9deg, rgba(246, 222, 160, 0) 1.6deg 9deg);
+      -webkit-mask-image: radial-gradient(circle, transparent 9%, #000 22%, rgba(0,0,0,0.45) 40%, transparent 63%);
+              mask-image: radial-gradient(circle, transparent 9%, #000 22%, rgba(0,0,0,0.45) 40%, transparent 63%);
+      animation: lkSpin 160s linear infinite; transition: opacity 0.8s ease;
+    }
+    .lk-aura { transform-box: view-box; transform-origin: 200px 190px; animation: lkAura 5s ease-in-out infinite; }
+    @keyframes lkAura { 50% { opacity: 0.7; transform: scale(0.94); } }
+    .lk-dust circle { fill: #f6e2b0; opacity: 0; transform-box: fill-box; animation: lkDust 8s ease-in-out infinite; }
+    @keyframes lkDust { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-95px); } }
+    .lk-dust circle:nth-child(1) { animation-duration: 7s; animation-delay: -0s; }
+    .lk-dust circle:nth-child(2) { animation-duration: 9s; animation-delay: -2.5s; }
+    .lk-dust circle:nth-child(3) { animation-duration: 8s; animation-delay: -5s; }
+    .lk-dust circle:nth-child(4) { animation-duration: 10s; animation-delay: -1s; }
+    .lk-dust circle:nth-child(5) { animation-duration: 7.5s; animation-delay: -3.5s; }
+    .lk-dust circle:nth-child(6) { animation-duration: 11s; animation-delay: -6s; }
+    .lk-dust circle:nth-child(7) { animation-duration: 8.5s; animation-delay: -4.2s; }
+    .lk-dust circle:nth-child(8) { animation-duration: 9.5s; animation-delay: -7s; }
+    .lk-dust circle:nth-child(9) { animation-duration: 7s; animation-delay: -1.8s; }
+    .lk-dust circle:nth-child(10) { animation-duration: 10.5s; animation-delay: -8.4s; }
+    .lk-emblem { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 22px rgba(240, 200, 120, 0.22)); }
+    .lk-half { visibility: hidden; transform-box: view-box; transform-origin: 200px 200px; transition: transform 1.3s cubic-bezier(0.7,0,0.2,1) 0.3s, opacity 0.9s ease 0.7s; }
+    .lk-sheen-wrap { transition: opacity 0.5s ease; }
+    .lk-sheen { transform-box: view-box; transform: translateX(-260px); animation: lkSheen 6.5s cubic-bezier(0.45,0,0.2,1) 1.2s infinite; }
+    @keyframes lkSheen { 0% { transform: translateX(-260px); } 40%, 100% { transform: translateX(260px); } }
+    .lk-logo-open { opacity: 0; transform-box: view-box; transform-origin: 200px 190px; transform: scale(0.84); transition: opacity 0.9s ease 1.3s, transform 1.2s cubic-bezier(0.2,0.8,0.2,1) 1.3s; filter: drop-shadow(0 2px 2px rgba(30,18,0,0.8)) drop-shadow(0 0 18px rgba(255,236,190,0.65)); }
     .lk-core { opacity: 0; transition: opacity 0.9s ease; }
     .lk-seam { opacity: 0; transition: opacity 0.6s ease; filter: drop-shadow(0 0 6px #E3CFA6); }
     .lk-flare {
@@ -581,31 +601,30 @@
       background: radial-gradient(circle, rgba(237, 237, 237, 0.55), rgba(201, 163, 101, 0.2) 28%, rgba(201, 163, 101, 0) 60%);
       transition: opacity 1.1s ease 0.5s, transform 1.6s cubic-bezier(0.2,0.8,0.2,1) 0.5s;
     }
-    /* 1. stai collegando il wallet: gli anelli girano veloci, un raggio ciano cerca la chiave */
-    body.lk-turning .lk-ring-a { animation-duration: 7s; }
-    body.lk-turning .lk-ring-b { animation-duration: 4s; }
-    body.lk-turning .lk-scan { opacity: 1; animation: lkSpin 1.4s linear infinite; }
-    /* 2. wallet collegato: gli anelli si fermano, i perni rientrano, la fessura si accende (resta la firma) */
-    body.lk-connected .lk-ring-a, body.lk-connected .lk-ring-b,
-    body.lk-open .lk-ring-a, body.lk-open .lk-ring-b { animation-play-state: paused; }
-    body.lk-connected .lk-pin, body.lk-open .lk-pin { transform: translateY(36px); }
+    /* 1. stai collegando il wallet: i raggi accelerano, la luce pulsa, il riflesso corre */
+    body.lk-turning .lk-rays { animation-duration: 9s; }
+    body.lk-turning .lk-sheen { animation-duration: 1.4s; animation-delay: 0s; }
+    body.lk-turning .lk-core { opacity: 0.35; animation: lkPortal 1.4s ease-in-out infinite; }
+    /* 2. wallet collegato: si accende la fessura al centro della volpe (resta la firma) */
     body.lk-connected .lk-seam { opacity: 1; }
-    body.lk-connected .lk-core { opacity: 0.5; }
+    body.lk-connected .lk-core { opacity: 0.45; }
     body.lk-connected .lk-stage { width: min(40vw, 23vh, 230px); }
-    /* 3. firma verificata: il sigillo si spalanca e la luce esce */
-    body.lk-open .lk-half.l { transform: rotate(-110deg) scale(0.25); opacity: 0; }
-    body.lk-open .lk-half.r { transform: rotate(110deg) scale(0.25); opacity: 0; }
+    /* 3. firma verificata: la volpe si divide, le due meta' si aprono e lei riappare nella luce */
+    body.lk-open .lk-fox { visibility: hidden; }
+    body.lk-open .lk-half { visibility: visible; opacity: 0; }
+    body.lk-open .lk-half.l { transform: translateX(-60px) rotate(-8deg) scale(0.92); }
+    body.lk-open .lk-half.r { transform: translateX(60px) rotate(8deg) scale(0.92); }
+    body.lk-open .lk-sheen-wrap, body.lk-open .lk-dust { opacity: 0; }
     body.lk-open .lk-logo-open { opacity: 1; transform: scale(1); }
-    body.lk-open .lk-ring-b { filter: drop-shadow(0 0 10px rgba(227, 207, 166, 0.75)); }
     body.lk-open .lk-core { animation: lkPortal 3.5s ease-in-out 2s infinite; }
     @keyframes lkPortal { 50% { opacity: 0.72; } }
-    body.lk-open .lk-pin { opacity: 0; }
     body.lk-open .lk-core { opacity: 0.95; }
     body.lk-open .lk-flare { opacity: 1; transform: scale(1); }
     body.lk-open .lk-stage { width: min(40vw, 24vh, 220px); transition-delay: 1.6s; }
     /* nessun frammento nel wallet: si richiude, rosso */
     body.lk-denied .lk-stage::before { background: radial-gradient(circle, rgba(201, 163, 101, 0.32), rgba(201, 163, 101, 0.06) 45%, rgba(0,0,0,0) 70%); }
-    body.lk-denied .lk-emblem { animation: none; filter: drop-shadow(0 0 14px rgba(201, 163, 101, 0.9)) grayscale(0.4); }
+    body.lk-denied .lk-emblem { filter: drop-shadow(0 3px 3px rgba(0,0,0,0.75)) drop-shadow(0 0 16px rgba(201, 163, 101, 0.9)) grayscale(0.4); }
+    body.lk-denied .lk-rays { opacity: 0.3; }
     body.lk-denied .lk { animation: lkShake 0.55s ease; }
     body.lk-denied .lk-stage { width: min(46vw, 30vh, 270px); }
     @keyframes lkShake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
@@ -631,7 +650,8 @@
       .lk-steps { gap: 0.5rem 1rem; font-size: 0.54rem; letter-spacing: 0.16em; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .lk-ring-a, .lk-ring-b, .lk-emblem, body.lk-turning .lk-scan { animation: none; }
+      .lk-rays, .lk-aura, .lk-sheen, .lk-dust circle, body.lk-turning .lk-core { animation: none; }
+      .lk-sheen-wrap, .lk-dust { display: none; }
     }
     /* misure: tutto in una schermata, sopra la barra fissa in fondo, e mai piu' largo del telefono */
     #hero { max-width: 100%; }
@@ -651,6 +671,32 @@
       header h1.lk-title { letter-spacing: 0.24em; text-indent: 0.24em; }
       .btn-hero { letter-spacing: 0.22em; text-indent: 0.22em; padding: 18px 26px; }
       #step-connect { margin-top: 20px; }
+    }
+
+    /* (9/12) schermi bassi (portatili, finestre ridotte): tutto deve stare sopra la barra in fondo, senza sovrapposizioni */
+    @media (max-height: 720px) and (min-width: 641px) {
+      body { padding-top: 44px; padding-bottom: 84px; }
+      header .label { margin-bottom: 8px; }
+      .lk-stage { width: min(50vw, 27vh, 300px); margin-top: 6px; }
+      header .tagline { margin-top: 10px; line-height: 1.55; }
+      #step-connect { margin-top: 12px; }
+      #step-connect .security-line { margin-top: 0.8rem !important; }
+      .lk-steps { margin-top: 6px; }
+    }
+
+    /* (9/12) telefono: la volpe senza anelli riempie di piu' il riquadro, quindi riquadro piu' piccolo; telefoni bassi ancora piu' stretto */
+    @media (max-width: 640px) {
+      .lk-stage { width: min(58vw, 28vh, 250px); margin-top: 8px; }
+      header .tagline { margin-top: 10px; }
+    }
+    @media (max-width: 640px) and (max-height: 700px) {
+      body { padding-top: 40px; padding-bottom: 80px; }
+      header .label { margin-bottom: 6px; }
+      .lk-stage { width: min(48vw, 24vh, 200px); margin-top: 4px; }
+      header .tagline { font-size: 0.82rem; line-height: 1.5; margin-top: 8px; }
+      #step-connect { margin-top: 10px; }
+      #step-connect .security-line { margin-top: 0.6rem !important; }
+      .lk-steps { margin-top: 6px; }
     }
 
     /* ═══ la firma senza riquadro, sotto il sigillo ═══ */
@@ -704,52 +750,61 @@
       <div class="label">The Unique Portal &middot; Holders only</div>
       <h1 translate="no" class="notranslate lk-title">NYFURION <span class="accent">HOLDER</span></h1>
       <div class="lk-stage" aria-hidden="false">
+      <div class="lk-rays" aria-hidden="true"></div>
       <svg class="lk" viewBox="0 0 400 400" role="img" aria-label="The holder vault seal">
         <defs>
-          <linearGradient id="lkGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#7c6120"/><stop offset="0.3" stop-color="#d4af37"/><stop offset="0.5" stop-color="#f6e39a"/>
-            <stop offset="0.7" stop-color="#d4af37"/><stop offset="1" stop-color="#7c6120"/>
+          <linearGradient id="lkGold" x1="0.3" y1="0" x2="0.7" y2="1">
+            <stop offset="0" stop-color="#fbeecb"/><stop offset="0.28" stop-color="#e2c48a"/><stop offset="0.55" stop-color="#c9a365"/>
+            <stop offset="0.8" stop-color="#a27c40"/><stop offset="1" stop-color="#7a5a2a"/>
           </linearGradient>
-          <radialGradient id="lkDisc" cx="0.42" cy="0.38" r="0.75">
-            <stop offset="0" stop-color="#2b2113"/><stop offset="0.6" stop-color="#120e09"/><stop offset="1" stop-color="#060504"/>
-          </radialGradient>
+          <linearGradient id="lkGoldHi" x1="0.3" y1="0" x2="0.7" y2="1">
+            <stop offset="0" stop-color="#fffaf0"/><stop offset="0.35" stop-color="#f3dfae"/><stop offset="0.7" stop-color="#dcbd84"/><stop offset="1" stop-color="#a07c45"/>
+          </linearGradient>
           <radialGradient id="lkCore" cx="0.5" cy="0.5" r="0.5">
             <stop offset="0" stop-color="#f6dc96"/><stop offset="0.32" stop-color="#e2b95a"/><stop offset="0.64" stop-color="rgba(212,175,55,0.38)"/><stop offset="1" stop-color="rgba(212,175,55,0)"/>
           </radialGradient>
-          <linearGradient id="lkScan" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="rgba(0,229,255,0)"/><stop offset="1" stop-color="rgba(0,229,255,0.95)"/>
+          <radialGradient id="lkAuraG" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="rgba(250,226,170,0.34)"/><stop offset="0.38" stop-color="rgba(220,180,110,0.13)"/><stop offset="1" stop-color="rgba(201,163,101,0)"/>
+          </radialGradient>
+          <radialGradient id="lkShadeG" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="rgba(16,15,13,0.62)"/><stop offset="0.55" stop-color="rgba(16,15,13,0.38)"/><stop offset="1" stop-color="rgba(16,15,13,0)"/>
+          </radialGradient>
+          <radialGradient id="lkPoolG" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="rgba(246,222,160,0.45)"/><stop offset="1" stop-color="rgba(246,222,160,0)"/>
+          </radialGradient>
+          <linearGradient id="lkLineG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="rgba(201,163,101,0)"/><stop offset="0.5" stop-color="rgba(243,226,184,0.95)"/><stop offset="1" stop-color="rgba(201,163,101,0)"/>
           </linearGradient>
-          <path id="lkRunePath" d="M 200,19 a 181,181 0 1,1 -0.01,0"/>
+          <linearGradient id="lkSheenG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="rgba(255,250,232,0)"/><stop offset="0.5" stop-color="rgba(255,250,232,0.75)"/><stop offset="1" stop-color="rgba(255,250,232,0)"/>
+          </linearGradient>
+          <filter id="lkBevel" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.7" result="b"/>
+            <feSpecularLighting in="b" surfaceScale="3.2" specularConstant="0.95" specularExponent="20" lighting-color="#fff6dc" result="s"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting>
+            <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+            <feDiffuseLighting in="b" surfaceScale="3.2" diffuseConstant="1.18" lighting-color="#ffffff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+            <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="lit"/>
+            <feComposite in="lit" in2="s2" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="0" result="o"/>
+            <feComposite in="o" in2="SourceAlpha" operator="in"/>
+          </filter>
+          <mask id="lkFox" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+            <image href="lounge-3d/emblemi/LOGO.webp" x="95" y="16" width="210" height="342" preserveAspectRatio="xMidYMid meet"/>
+          </mask>
           <clipPath id="lkClipL"><rect x="0" y="0" width="200" height="400"/></clipPath>
           <clipPath id="lkClipR"><rect x="200" y="0" width="200" height="400"/></clipPath>
         </defs>
-        <circle class="lk-core" cx="200" cy="200" r="150" fill="url(#lkCore)"/>
-        <g class="lk-ring-a">
-          <circle cx="200" cy="200" r="194" fill="none" stroke="url(#lkGold)" stroke-width="1.6"/>
-          <circle cx="200" cy="200" r="168" fill="none" stroke="url(#lkGold)" stroke-width="1"/>
-          <text class="lk-runes"><textPath href="#lkRunePath" textLength="1125" lengthAdjust="spacing">NYF · AURION VEL KAIRA · KAEL · VORUN · NYFAR · SYN VARA · ETH NYFURION · NYF · AURION VEL KAIRA · KAEL · VORUN · NYFAR · SYN VARA · ETH NYFURION · </textPath></text>
-        </g>
-        <g class="lk-ring-b">
-          <g class="lk-ticks" stroke="rgba(212,175,55,0.6)" stroke-width="1.2"><line x1="200" y1="42" x2="200" y2="56" transform="rotate(0 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(6 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(12 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(18 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(24 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(30 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(36 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(42 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(48 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(54 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(60 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(66 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(72 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(78 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(84 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(90 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(96 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(102 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(108 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(114 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(120 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(126 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(132 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(138 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(144 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(150 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(156 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(162 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(168 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(174 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(180 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(186 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(192 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(198 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(204 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(210 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(216 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(222 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(228 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(234 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(240 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(246 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(252 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(258 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(264 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(270 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(276 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(282 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(288 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(294 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(300 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(306 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(312 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(318 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(324 200 200)"/><line x1="200" y1="42" x2="200" y2="56" transform="rotate(330 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(336 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(342 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(348 200 200)"/><line x1="200" y1="42" x2="200" y2="50" transform="rotate(354 200 200)"/></g>
-          <circle cx="200" cy="200" r="140" fill="none" stroke="url(#lkGold)" stroke-width="7"/>
-          <g fill="#0b0907"><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(22.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(67.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(112.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(157.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(202.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(247.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(292.5 200 200)"/><rect x="196" y="56" width="8" height="10" rx="1" transform="rotate(337.5 200 200)"/></g>
-        </g>
-        <circle class="lk-scan" cx="200" cy="200" r="154" fill="none" stroke="url(#lkScan)" stroke-width="2.4" stroke-dasharray="120 848" stroke-linecap="round"/>
-        <g class="lk-pins" fill="url(#lkGold)"><g transform="rotate(0 200 200)"><rect class="lk-pin" x="191" y="46" width="18" height="44" rx="3"/></g><g transform="rotate(60 200 200)"><rect class="lk-pin" x="191" y="46" width="18" height="44" rx="3"/></g><g transform="rotate(120 200 200)"><rect class="lk-pin" x="191" y="46" width="18" height="44" rx="3"/></g><g transform="rotate(180 200 200)"><rect class="lk-pin" x="191" y="46" width="18" height="44" rx="3"/></g><g transform="rotate(240 200 200)"><rect class="lk-pin" x="191" y="46" width="18" height="44" rx="3"/></g><g transform="rotate(300 200 200)"><rect class="lk-pin" x="191" y="46" width="18" height="44" rx="3"/></g></g>
-        <g class="lk-half l" clip-path="url(#lkClipL)">
-          <circle cx="200" cy="200" r="122" fill="url(#lkDisc)" stroke="url(#lkGold)" stroke-width="2.5"/>
-          <circle cx="200" cy="200" r="106" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1"/>
-          <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(212,175,55,0.18)" stroke-width="0.8" stroke-dasharray="2 5"/>
-          <image class="lk-emblem" href="assets/holder/nyf-logo.png" x="123" y="115" width="154" height="170"/>
-        </g>
-        <g class="lk-half r" clip-path="url(#lkClipR)">
-          <circle cx="200" cy="200" r="122" fill="url(#lkDisc)" stroke="url(#lkGold)" stroke-width="2.5"/>
-          <circle cx="200" cy="200" r="106" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="1"/>
-          <circle cx="200" cy="200" r="100" fill="none" stroke="rgba(212,175,55,0.18)" stroke-width="0.8" stroke-dasharray="2 5"/>
-          <image class="lk-emblem" href="assets/holder/nyf-logo.png" x="123" y="115" width="154" height="170"/>
-        </g>
-        <line class="lk-seam" x1="200" y1="80" x2="200" y2="320" stroke="#fff3c4" stroke-width="2.4"/>
-        <image class="lk-logo-open" href="assets/holder/nyf-logo.png" x="141" y="135" width="118" height="130"/>
+        <circle cx="200" cy="195" r="215" fill="url(#lkShadeG)"/>
+        <circle class="lk-aura" cx="200" cy="190" r="178" fill="url(#lkAuraG)"/>
+        <circle class="lk-core" cx="200" cy="190" r="150" fill="url(#lkCore)"/>
+        <ellipse cx="200" cy="366" rx="115" ry="11" fill="url(#lkPoolG)"/>
+        <g class="lk-base"><rect x="60" y="379.5" width="280" height="1" fill="url(#lkLineG)"/><rect x="197" y="377" width="6" height="6" fill="#e9cf98" transform="rotate(45 200 380)"/></g>
+        <g class="lk-dust"><circle cx="240" cy="306" r="1.3"/><circle cx="190" cy="185" r="1.1"/><circle cx="123" cy="236" r="1.6"/><circle cx="276" cy="170" r="1.3"/><circle cx="263" cy="307" r="0.9"/><circle cx="219" cy="193" r="1.6"/><circle cx="230" cy="190" r="1.1"/><circle cx="182" cy="163" r="0.9"/><circle cx="155" cy="279" r="0.9"/><circle cx="220" cy="341" r="0.9"/></g>
+        <g class="lk-fox"><g class="lk-emblem"><g filter="url(#lkBevel)"><rect x="88" y="8" width="224" height="356" fill="url(#lkGold)" mask="url(#lkFox)"/></g></g></g>
+        <g class="lk-half l" clip-path="url(#lkClipL)"><g class="lk-emblem"><g filter="url(#lkBevel)"><rect x="88" y="8" width="224" height="356" fill="url(#lkGold)" mask="url(#lkFox)"/></g></g></g>
+        <g class="lk-half r" clip-path="url(#lkClipR)"><g class="lk-emblem"><g filter="url(#lkBevel)"><rect x="88" y="8" width="224" height="356" fill="url(#lkGold)" mask="url(#lkFox)"/></g></g></g>
+        <g class="lk-sheen-wrap" mask="url(#lkFox)"><g transform="translate(55 0) skewX(-16)"><rect class="lk-sheen" x="150" y="0" width="100" height="400" fill="url(#lkSheenG)"/></g></g>
+        <line class="lk-seam" x1="200" y1="26" x2="200" y2="352" stroke="#fff3c4" stroke-width="2.4"/>
+        <g class="lk-logo-open"><g filter="url(#lkBevel)"><rect x="88" y="8" width="224" height="356" fill="url(#lkGoldHi)" mask="url(#lkFox)"/></g></g>
       </svg>
         <div class="lk-flare" aria-hidden="true"></div>
       </div>
@@ -1802,8 +1857,14 @@
       g.fillStyle = 'rgba(58, 40, 16, 0.55)'; g.fillRect(w / 2 - 150, 116, 300, 2);
       inciso(NUM(tokenCorrente), 204, '700 124px Panchang, Georgia, sans-serif');
       inciso((nomeToken || 'Nyfurion X Reborn').toUpperCase(), 304, '600 46px Cinzel, Georgia, serif');
-      inciso(corto ? 'O W N E D   B Y' : 'P R I V A T E   H O L D E R', 378, '500 26px Satoshi, sans-serif');
+      const eroe = eroeDi(tokenCorrente);                                // la villa È uno degli eroi del regno: la stella accanto a chi la possiede
+      inciso(corto ? (eroe ? 'O W N E D   B Y   ·   K E E P E R   O F   ' + spazia(eroe.nome) : 'O W N E D   B Y') : 'P R I V A T E   H O L D E R', 378, '500 26px Satoshi, sans-serif');
       if (corto) inciso(corto, 430, '700 54px Satoshi, sans-serif');
+      if (corto && eroe) {
+        g.font = '700 54px Satoshi, sans-serif';
+        const tw = Math.min(g.measureText(corto).width, w - 120);
+        [-1, 1].forEach((s) => { const sx = w / 2 + s * (tw / 2 + 46); stellaOro(g, sx + 1.5, 430 + 2.5, 25, 'rgba(255, 244, 214, 0.55)'); stellaOro(g, sx, 428, 25, '#2a1f10'); });
+      }
       const da = infoHolder && infoHolder.holderSince ? dataEN(infoHolder.holderSince) : '';
       const cl = infoHolder && infoHolder.claimed ? (infoHolder.claimedAt ? dataEN(infoHolder.claimedAt) : 'ON-CHAIN') : '';
       if (da || cl) {
@@ -1885,13 +1946,22 @@
           g.strokeStyle = 'rgba(201, 163, 101, 0.2)'; g.lineWidth = 1; g.strokeRect(x + 0.5, y + 0.5, pw - 1, ph - 1);
           g.fillStyle = 'rgba(201, 163, 101, 0.36)'; g.font = '700 20px Panchang, Georgia, sans-serif'; g.fillText(n, x + pw / 2, y + ph / 2 + 1, pw - 14);
         }
+        if (EROI.has(id)) {                                                 // la villa di un eroe del regno: la stella in alto a destra
+          if (!firme.has(id)) { g.strokeStyle = 'rgba(233, 199, 126, 0.75)'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, pw - 2, ph - 2); }
+          stellaOro(g, x + pw - 13, y + 13, 9, firme.has(id) ? '#2a1f10' : '#E9C77E');
+        }
         if (id === Number(tokenCorrente)) {
           g.save(); g.shadowColor = 'rgba(255, 228, 165, 0.95)'; g.shadowBlur = 20;
           g.strokeStyle = '#FFEBC0'; g.lineWidth = 3; g.strokeRect(x - 3, y - 3, pw + 6, ph + 6); g.restore();
         }
       }
       g.fillStyle = '#8a7a62'; g.font = '500 21px Satoshi, sans-serif';
-      g.fillText(spazia('Gold') + '  —  ' + spazia('the holder signed the archive on-chain') + '        ·        ' + spazia('Glowing') + '  —  ' + spazia('your villa'), w / 2, h - 56, w - 200);
+      const leg1 = spazia('Gold') + '  —  ' + spazia('the holder signed the archive on-chain') + '        ·        ' + spazia('Glowing') + '  —  ' + spazia('your villa') + '        ·        ';
+      const leg2 = '  —  ' + spazia('a hero of the realm') + '  (' + [...EROI.values()].map((p) => p.nome + ' ' + NUM(p.genesi)).join(', ') + ')';
+      const w1 = g.measureText(leg1).width, w2 = g.measureText(leg2).width, totL = w1 + 26 + w2, kk = Math.min(1, (w - 200) / totL);
+      g.save(); g.translate(w / 2 - totL * kk / 2, h - 56); g.scale(kk, 1); g.textAlign = 'left';
+      g.fillText(leg1, 0, 0); stellaOro(g, w1 + 13, -1, 11, '#E9C77E'); g.fillText(leg2, w1 + 26, 0);
+      g.restore();
     }
     function disegnaBacheca(g, w, h) {
       const n = infoClub ? (infoClub.signed || []).length : null;
@@ -2051,7 +2121,7 @@
       { n: 2, cap: 'The Awakening of Darkness', testo: 'Night had fallen over Nyfurion with an unnatural silence. The sky was empty of stars, as if the universe itself had looked away. … Something was changing. Someone was changing.', nota: 'The guardian of stone keeps a fire burning above the water.' },
       { n: 3, cap: 'The Guardians of the Portal', testo: 'Tyri knew that in dark times, memory was more powerful than any weapon. Nox needed no oath. His presence was already a promise.', nota: 'Under the wooden roof, where the sofas talk in the shade. West.' },
       { n: 4, cap: 'Rey and the Whisper of the Shadow', testo: 'Shadows. A distant voice. A face that changed its shape. But nothing was clear. Nothing had a name yet.', nota: 'Go where the terrace ends and the stars come closer. North-west.' },
-      { n: 5, cap: 'The Terrace of Silence', testo: 'She had looked for Tyri everywhere. But he was there, … out on the terrace, under the deep sky, where the stars seemed closer.', nota: 'Follow the water that mirrors the sky, back toward the house.' },
+      { n: 5, cap: 'The Terrace of Silence', testo: 'She had looked for Tyri everywhere. But he was there, … out on the terrace, under the deep sky, where the stars seemed closer.', nota: 'Where the heroes of the realm stand watch, at the feet of the king.' },
       { n: 6, cap: 'The Contact', testo: 'They reached a door with no lock and no handle. It opened by itself. … There were no windows, yet light danced on the walls like reflections on water.', nota: 'Where the fire gathers those who stay. East, near the fountain.' },
       { n: 7, cap: 'The Forces Gather', testo: 'At dawn, the sky above Nyfurion darkened. The clouds gathered unnaturally, as if summoned by an invisible will.', nota: 'Back inside, to the warmth that never goes out.' },
       { n: 8, cap: 'The Hall of Rebirth', testo: 'It was no ordinary room. It was a place that lived, that watched, that remembered.', nota: 'Those who watch are waiting among the eastern trees.' },
@@ -2146,9 +2216,158 @@
       ombra.addColorStop(0, 'rgba(0, 0, 0, 0)'); ombra.addColorStop(0.5, 'rgba(40, 20, 8, 0.45)'); ombra.addColorStop(1, 'rgba(0, 0, 0, 0)');
       g.fillStyle = ombra; g.fillRect(w / 2 - 70, 40, 140, h - 80);
     }
+    // ── IL MURO DEL REGNO (9/12/2026, idea di Riccardo: "una parete esterna con i personaggi principali del regno") ──
+    //   I cinque con i ritratti UFFICIALI del sito (assets/characters/portraits). Ruolo, fazione, frase e storia sono quelli della
+    //   pagina Characters; il casato è quello delle loro carte nel gioco (Rey non ne ha: la sua scelta deve ancora venire).
+    //   Zephyr nel libro non è nominato e sul sito non ha una frase: la sua riga è presa dalla sua scheda, senza virgolette.
+    //   Le ville che SONO uno di loro (le Genesis della pagina Characters: Ash #100, Nyv #98, Rey #97, Zephyr #65) portano la
+    //   STELLA: sul muro dei membri, sulla targa e sul certificato accanto al proprietario, sopra la loro lanterna. Tyri senza
+    //   stella: Riccardo l'ha chiesta solo per Nyv, Rey, Ash e Zephyr.
+    //   In ogni nicchia, grande, in alto L'NFT VERO (quello che si compra: l'originale del token da IPFS, assets/nft/hd/N.webp a
+    //   874x1240) e sotto, grande uguale, la variante nuova (richiesta del 9/12). A Tyri il numero non si scrive (scelta di Riccardo).
+    const MURO = [
+      { nome: 'Rey', ruolo: 'The Queen', fazione: 'The Deciding Spark', casato: 'No house yet', foto: 'rey-hero.jpg', fuoco: 0.25, genesi: 97, nft: 97,
+        frase: '“Enough.”',
+        storia: "Born with her mother's primordial power, Rey is the spark the whole realm turns on. Through the blood, she alone could hear Mary's sealed voice. Light and shadow war inside her, one brother on each side, and the balance of Nyfurion rests on the choice she has yet to make." },
+      { nome: 'Nyv', ruolo: 'The Dark Power of Evil', fazione: 'Lord of Chaos', casato: 'DPOE · Dark Power of Evil', foto: 'nyv-hero.jpg', fuoco: 0.2, genesi: 98, nft: 98,
+        frase: '“I am what remains when hope dies.”',
+        storia: 'The firstborn, and the one passed over as successor. Where his father saw a kingdom to protect, Nyv saw only the throne stolen from him. Consumed by betrayal, he touched the forbidden power and tore open time itself, building an empire of shadow beyond the rift, and swearing to burn the realm he believes betrayed him.' },
+      { nome: 'Ash', ruolo: 'The First True King', fazione: 'Founder of the Realm · Father of the Three', casato: 'AON · Ancients of Nyfurion', foto: 'ash-evo1.jpg', fuoco: 0.12, genesi: 100, nft: 100, re: true,
+        frase: '“Power without love is only destruction. I choose to protect, not to rule.”',
+        storia: 'Born an orphan of an ancient bloodline, Ash rose to become the first true King of Nyfurion, choosing to protect rather than to rule. When a slow illness sentenced him to death, he was forced to name a single heir among his three children. The choice would shatter his family and ignite the war that still burns.' },
+      { nome: 'Tyri', ruolo: 'The Legendary Supreme', fazione: 'Leader of Order', casato: 'YBOP · Young Boys of Peace', foto: 'tyri-hero.jpg', fuoco: 0.12, nft: 99,
+        frase: '“It is not destiny that guides us. It is our choices.”',
+        storia: 'The chosen heir. Pure of heart, Tyri never sought the throne, yet his father named him successor over his elder brother, to protect the kingdom from the dark. When grief and war fell upon Nyfurion, he summoned the Guardians of the Portal and raised the Young Warriors of Peace, the last shield between the realm and the shadow of his own brother.' },
+      { nome: 'Zephyr', ruolo: 'Young Warrior of Peace', fazione: 'Light Against His Own Blood', casato: 'YBOP · Young Boys of Peace', foto: 'sec-c5-1.jpg', fuoco: 0.2, genesi: 65, nft: 65,
+        frase: 'Zephyr chose to defend peace even as his own brother chose hatred.',
+        storia: 'A Young Warrior of Peace who stands beside Nexoj, the two carrying the cause of the realm as one. Zephyr chose to defend peace even as his own brother chose hatred, crossing to Nyv to fight among the DPOE. Light against his own blood, he fights for Nyfurion and for the brother he still hopes to bring home.' },
+    ];
+    const EROI = new Map(MURO.filter((p) => p.genesi).map((p) => [p.genesi, p]));
+    const eroeDi = (id) => EROI.get(Number(id)) || null;
+    // la stella a cinque punte disegnata (i caratteri non hanno tutti il glifo ★)
+    function stellaOro(g, cx, cy, r, colore, contorno) {
+      g.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.42 : r;
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+        if (k) g.lineTo(x, y); else g.moveTo(x, y);
+      }
+      g.closePath();
+      if (colore) { g.fillStyle = colore; g.fill(); }
+      if (contorno) { g.strokeStyle = contorno; g.lineWidth = Math.max(1, r * 0.12); g.stroke(); }
+    }
+    // com'è adesso la villa di quel personaggio: tua, firmata da chi la possiede, oppure solo il suo numero (dati veri, niente portafogli)
+    function statoEroe(p) {
+      if (!p || !p.genesi) return null;
+      const firmate = new Set(((infoClub && infoClub.signed) || []).map((x) => Number(x.tokenId)));
+      if (Number(tokenCorrente) === p.genesi) return { tipo: 'tua', testo: 'You are its keeper' };
+      if (firmate.has(p.genesi)) return { tipo: 'membro', testo: 'Its keeper is a member of the club' };
+      return { tipo: '', testo: 'Genesis of the collection' };
+    }
+    // il ritratto ufficiale ritagliato sulla nicchia (3:4), senza toccare l'opera: solo il taglio, alto sul viso
+    function disegnaRitratto(g, w, h, im, fuoco) {
+      g.fillStyle = '#0d0b09'; g.fillRect(0, 0, w, h);
+      if (!im) return;
+      const k = Math.max(w / im.width, h / im.height), sw = w / k, sh = h / k;
+      const sx = (im.width - sw) / 2, sy = Math.max(0, Math.min(im.height - sh, (im.height - sh) * (fuoco == null ? 0.3 : fuoco)));
+      g.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+    }
+    // la targa d'ottone sotto ogni ritratto: nome, ruolo, casato, fazione, la frase; per le Genesis la stella e il numero
+    function disegnaPlaccaEroe(g, w, h, p) {
+      const gr = g.createLinearGradient(0, 0, w, h);
+      gr.addColorStop(0, '#EAD7AE'); gr.addColorStop(0.45, '#C9A365'); gr.addColorStop(1, '#92713f');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.globalAlpha = 0.06; g.fillStyle = '#fff';
+      for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1);
+      g.globalAlpha = 1;
+      g.strokeStyle = 'rgba(58, 40, 16, 0.6)'; g.lineWidth = 6; g.strokeRect(20, 20, w - 40, h - 40);
+      g.lineWidth = 2; g.strokeRect(36, 36, w - 72, h - 72);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const inc = (t, y, font, col, mw) => {
+        g.font = font;
+        g.fillStyle = 'rgba(255, 244, 214, 0.55)'; g.fillText(t, w / 2 + 2, y + 3, mw || w - 160);
+        g.fillStyle = col || '#2a1f10'; g.fillText(t, w / 2, y, mw || w - 160);
+      };
+      inc(p.nome.toUpperCase(), 118, '600 150px Cinzel, Georgia, serif');
+      inc(spazia(p.ruolo), 214, '600 32px Satoshi, sans-serif', 'rgba(42, 31, 16, 0.88)');
+      g.fillStyle = 'rgba(58, 40, 16, 0.45)'; g.fillRect(w / 2 - 260, 248, 520, 2);
+      inc(spazia(p.casato), 288, '600 27px Satoshi, sans-serif', 'rgba(42, 31, 16, 0.8)');
+      inc(p.fazione, 338, 'italic 500 44px "Cormorant Garamond", Georgia, serif', '#3a2a12');
+      g.font = 'italic 500 52px "Cormorant Garamond", Georgia, serif';
+      const righe = [];
+      let r = '';
+      for (const par of p.frase.split(/\s+/)) { const pr = r ? r + ' ' + par : par; if (r && g.measureText(pr).width > w - 260) { righe.push(r); r = par; } else r = pr; }
+      if (r) righe.push(r);
+      righe.slice(0, 2).forEach((t, i) => inc(t, (righe.length > 1 ? 410 : 432) + i * 56, 'italic 500 52px "Cormorant Garamond", Georgia, serif', '#241a0c'));
+      const st = statoEroe(p);
+      if (st) {
+        const y = 548, testo = spazia('Genesis') + '   ' + NUM(p.genesi) + '      ·      ' + spazia(st.testo);
+        g.font = '700 28px Satoshi, sans-serif';
+        const tw = Math.min(g.measureText(testo).width, w - 340);
+        inc(testo, y, '700 28px Satoshi, sans-serif', st.tipo ? '#2a1f10' : 'rgba(42, 31, 16, 0.8)', w - 340);
+        [-1, 1].forEach((s) => stellaOro(g, w / 2 + s * (tw / 2 + 40), y, 20, st.tipo ? '#2a1f10' : null, st.tipo ? null : 'rgba(42, 31, 16, 0.8)'));
+      }
+    }
+    // la targhetta d'ottone sotto l'NFT: dice che è l'opera originale del token (il numero solo per le Genesis con la stella)
+    function disegnaDidascaliaNft(g, w, h, p) {
+      const gr = g.createLinearGradient(0, 0, w, h);
+      gr.addColorStop(0, '#EAD7AE'); gr.addColorStop(0.45, '#C9A365'); gr.addColorStop(1, '#92713f');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(58, 40, 16, 0.6)'; g.lineWidth = 5; g.strokeRect(12, 12, w - 24, h - 24);
+      g.lineWidth = 2; g.strokeRect(24, 24, w - 48, h - 48);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      const t = (p.genesi ? spazia('Genesis') + '   ' + NUM(p.genesi) + '      ·      ' : '') + spazia('The original NFT');
+      g.font = '700 ' + Math.round(h * 0.27) + 'px Satoshi, sans-serif';
+      g.fillStyle = 'rgba(255, 244, 214, 0.55)'; g.fillText(t, w / 2 + 2, h / 2 + 3, w - 260);
+      g.fillStyle = '#2a1f10'; g.fillText(t, w / 2, h / 2, w - 260);
+    }
+    // il fregio in cima al muro: il nome del muro e la frase del regno com'è sul sito
+    function disegnaFregioRegno(g, w, h) {
+      g.fillStyle = '#121014'; g.fillRect(0, 0, w, h);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = oroV(g, h * 0.18, h * 0.62); g.font = '600 ' + Math.round(h * 0.42) + 'px Cinzel, Georgia, serif';
+      g.fillText('THE WALL OF THE REALM', w / 2, h * 0.4, w - 200);
+      g.fillStyle = 'rgba(201, 163, 101, 0.8)'; g.font = '500 ' + Math.round(h * 0.13) + 'px Satoshi, sans-serif';
+      g.fillText(spazia('Three siblings') + '   ·   ' + spazia('One throne') + '   ·   ' + spazia('A kingdom set to burn'), w / 2, h * 0.8, w - 200);
+      g.fillStyle = 'rgba(201, 163, 101, 0.55)'; g.fillRect(w * 0.035, h * 0.4, w * 0.11, 3); g.fillRect(w * 0.855, h * 0.4, w * 0.11, 3);
+    }
+    // la scheda che si apre col clic sul ritratto: l'opera grande, chi è, la sua storia, e la sua villa se è una Genesis
+    function disegnaSchedaEroe(g, w, h, p, im) {
+      g.fillStyle = '#16130f'; g.fillRect(0, 0, w, h);
+      const rg = g.createRadialGradient(w * 0.7, h * 0.4, 50, w * 0.7, h * 0.4, w * 0.6);
+      rg.addColorStop(0, 'rgba(201, 163, 101, 0.1)'); rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = rg; g.fillRect(0, 0, w, h);
+      const IW = Math.round(h * 0.75) - 120, IH = h - 160, IX = 80, IY = 80;
+      g.fillStyle = oroV(g, IY, IY + IH); g.fillRect(IX - 14, IY - 14, IW + 28, IH + 28);
+      g.fillStyle = '#0d0b09'; g.fillRect(IX - 4, IY - 4, IW + 8, IH + 8);
+      const c = document.createElement('canvas'); c.width = IW; c.height = IH;
+      disegnaRitratto(c.getContext('2d'), IW, IH, im, p.fuoco); g.drawImage(c, IX, IY);
+      const X = IX + IW + 110, MW = w - X - 100;
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = '#9c7b45'; g.font = '600 26px Satoshi, sans-serif'; g.fillText(spazia('The Wall of the Realm'), X, 170, MW);
+      g.fillStyle = oroV(g, 200, 330); g.font = '600 150px Cinzel, Georgia, serif'; g.fillText(p.nome.toUpperCase(), X, 320, MW);
+      g.fillStyle = '#EDEDED'; g.font = '600 34px Satoshi, sans-serif'; g.fillText(spazia(p.ruolo), X, 385, MW);
+      g.fillStyle = 'rgba(201, 163, 101, 0.75)'; g.fillRect(X, 420, 160, 3);
+      g.fillStyle = '#C9A365'; g.font = '600 26px Satoshi, sans-serif'; g.fillText(spazia(p.casato), X, 478, MW);
+      g.fillStyle = '#d8ccb4'; g.font = 'italic 500 44px "Cormorant Garamond", Georgia, serif'; g.fillText(p.fazione, X, 536, MW);
+      g.fillStyle = '#F2E6CC'; g.font = 'italic 500 54px "Cormorant Garamond", Georgia, serif';
+      let y = testoA(g, p.frase, X, 640, MW, 62);
+      g.fillStyle = '#bfb4a2'; g.font = '400 31px Satoshi, sans-serif';
+      y = testoA(g, p.storia, X, y + 40, MW, 46);
+      const st = statoEroe(p);
+      if (st) {
+        const yy = Math.max(y + 50, h - 190);
+        g.strokeStyle = 'rgba(201, 163, 101, 0.5)'; g.lineWidth = 2; g.strokeRect(X, yy - 70, MW, 120);
+        stellaOro(g, X + 70, yy - 10, 34, st.tipo ? '#E9C77E' : null, st.tipo ? null : '#C9A365');
+        g.fillStyle = '#E9D9B5'; g.font = '700 46px Panchang, Georgia, sans-serif'; g.fillText('GENESIS ' + NUM(p.genesi), X + 130, yy - 2, MW - 160);
+        g.fillStyle = '#a8977a'; g.font = '600 24px Satoshi, sans-serif'; g.fillText(spazia(st.testo), X + 132, yy + 34, MW - 160);
+      }
+      g.fillStyle = '#6f6556'; g.font = '500 22px Satoshi, sans-serif';
+      g.fillText('Official artwork and text · nyfurion.com/characters', X, h - 60, MW);
+    }
     // CLUB2D-FINE
     // PIAZZA-INIZIO — LA PIAZZA DEL CIELO DEL PRIME CLUB (9/12/2026): al posto dell'anfiteatro ("niente posti a sedere: uno spazio
-    // immenso di ritrovo, all'esterno"). 120 x 120 m sopra il mare di nuvole: il viale coi canali, la piazza rotonda col faro, i
+    // immenso di ritrovo, all'esterno"). 120 x 120 m sopra il mare di nuvole: il viale, il Muro del Regno, la piazza rotonda col faro, i
     // bracieri, i pergolati, il palco della serata in fondo, e lungo la balaustra le 400 lanterne (una per villa, la tua d'oro).
     // Solo conti (niente scena). Si provano con la three vera: strumenti/_card/prove/piazza.mjs
     const PIAZZA = (() => {
@@ -2458,7 +2677,13 @@
       const ver = o.verificato, info = o.info || {};
       const quando = dataEN(ver.toISOString()) + '  ·  ' + String(ver.getUTCHours()).padStart(2, '0') + ':' + String(ver.getUTCMinutes()).padStart(2, '0') + ' UTC';
       const y0 = 2500;
-      voce('OWNER', typeof wallet === 'string' ? wallet : '—', CX, y0, '500 46px Satoshi, sans-serif', 1900);
+      const eroeC = eroeDi(tokenCorrente);
+      voce(eroeC ? 'OWNER  ·  KEEPER OF ' + eroeC.nome.toUpperCase() + ', A HERO OF THE REALM' : 'OWNER', typeof wallet === 'string' ? wallet : '—', CX, y0, '500 46px Satoshi, sans-serif', 1900);
+      if (eroeC && typeof wallet === 'string') {
+        g.font = '500 46px Satoshi, sans-serif';
+        const tw = Math.min(g.measureText(wallet).width, 1900);
+        [-1, 1].forEach((s) => stellaOro(g, CX + s * (tw / 2 + 54), y0 + 60, 28, '#B48A4E'));
+      }
       voce('HOLDER SINCE', info.holderSince ? dataEN(info.holderSince) : '—', CX - 480, y0 + 170);
       voce('ARCHIVE CLAIMED', info.claimed ? (info.claimedAt ? dataEN(info.claimedAt) : 'Yes, on-chain') : 'Not claimed yet', CX + 480, y0 + 170);
       voce('VERIFIED', quando, CX - 480, y0 + 340);
@@ -3594,6 +3819,7 @@
             });
           }).catch(() => {});
         }
+        return { get mat() { return artMat; } };          // (9/12) il muro del regno accende i ritratti di notte
       };
 
       // ── ARREDI VERI DELLA LOUNGE (Poly Haven, scala reale, compressi): lampadari, divani, console, bronzi ──
@@ -3987,9 +4213,9 @@
       // ═════════════ IL PRIME CLUB (9/12/2026, allargato): il palazzo degli holder sopra le nuvole, dietro una porta della Villa Prime ═════════════
       // "troppo piccolo e chiuso per 400 persone": un salone di 24 x 24 m (soffitto a 7,2 m, finestre sul cielo) che a nord si apre
       // con una loggia a colonne sulla PIAZZA DEL CIELO, 120 x 120 m all'aperto sopra il mare di nuvole (niente posti a sedere: uno spazio
-      // immenso per ritrovarsi). Il viale coi canali, la piazza rotonda con la fontana e l'obelisco col faro, quattro bracieri, due pergolati,
+      // immenso per ritrovarsi). Il viale coi lampioni, la piazza rotonda con la fontana e l'obelisco col faro, quattro bracieri, due pergolati,
       // il palco della serata in fondo, e sulla balaustra 400 lanterne, una per villa (la tua è d'oro). Conti in PIAZZA.
-      //            NORD: il cielo — il palco fra due torri — il prato di marmo — la fontana — il viale coi canali
+      //            NORD: il cielo — il palco fra due torri — il prato di marmo — la fontana — il viale (a ovest il Muro del Regno)
       //        +============ loggia a colonne (aperta sulla terrazza) ============+
       //        |   divani sulla vista                       divani sulla vista     |
       //  OVEST | CAMINO  salotto        medaglione           leggio  MEMBRI        | EST
@@ -4323,8 +4549,8 @@
         arredo('marble_bust_01', X0 + 0.7, 1.1, 3.3, Math.PI / 2, 1.7);
         [-1, 1].forEach((sg) => { arredo('potted_plant_02', sg * 3.26, 0, Z0 + 0.7, 0, 1.3); coll(0.6, 1.4, 0.6, sg * 3.26, 0.7, Z0 + 0.7); });
 
-        // ══ LA PIAZZA DEL CIELO (9/12, conti in PIAZZA): 120 x 120 m sopra il mare di nuvole, per ritrovarsi. Il viale coi canali
-        //    che riflettono il cielo, la piazza rotonda con la fontana e l'obelisco col faro sempre acceso, quattro bracieri con le
+        // ══ LA PIAZZA DEL CIELO (9/12, conti in PIAZZA): 120 x 120 m sopra il mare di nuvole, per ritrovarsi. Il viale coi lampioni,
+        //    il Muro del Regno a ovest, la piazza rotonda con la fontana e l'obelisco col faro sempre acceso, quattro bracieri con le
         //    panche, due pergolati coi divani, il palco della serata in fondo col cielo alle spalle, e sulla balaustra le 400 lanterne ══
         camera.far = 260; camera.updateProjectionMatrix();                 // da un capo all'altro della piazza
         if (scene.fog) scene.fog.density = 0.0016;
@@ -4352,7 +4578,7 @@
           anello(PZ.RC - 0.4, PZ.RC + 0.4, fasciaNera, 0.01); anello(PZ.RC - 0.62, PZ.RC - 0.56, oroPav, 0.014); anello(PZ.RC + 0.56, PZ.RC + 0.62, oroPav, 0.014);
           anello(8.6, 9.2, fasciaNera, 0.01); anello(9.32, 9.37, oroPav, 0.014);
         }
-        // l'acqua che riflette il cielo vero (canali e fontana)
+        // l'acqua che riflette il cielo vero (la fontana)
         const acquaMat = new THREE.ShaderMaterial({
           uniforms: { uTempo: cielo.U.uTempo, uOriz: cielo.U.uOrizzonte, uCielo: cielo.U.uCielo, uNotte: cielo.U.uNotte }, fog: false,
           vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
@@ -4390,14 +4616,8 @@
           ombre.push([x, z, 1.3, 0.45, ry]);
         };
 
-        // ── IL VIALE: dalla loggia alla piazza rotonda, due canali d'acqua fra file di alberi e lampioni ──
-        [-5.5, 5.5].forEach((x) => {
-          const z0 = PZ.ZH - 3.5, z1 = PZ.ZC + PZ.RC + 2.5, L = z0 - z1, cz = (z0 + z1) / 2;
-          [-1, 1].forEach((sg) => { box(0.22, 0.3, L + 0.22, x + sg * 1.41, 0.15, cz, marmoNero, false, 1.4); box(0.23, 0.01, L + 0.23, x + sg * 1.41, 0.305, cz, gold); });
-          [z0, z1].forEach((z) => { box(3.04, 0.3, 0.22, x, 0.15, z, marmoNero, false, 1.4); box(3.05, 0.01, 0.23, x, 0.305, z, gold); });
-          acqua(new THREE.PlaneGeometry(2.6, L), x, 0.22, cz);
-          coll(3.0, 1.0, L, x, 0.5, cz);
-        });
+        // ── IL VIALE: dalla loggia alla piazza rotonda, fra due file di lampioni (9/12 sera: TOLTI i due canali d'acqua, "troppo
+        //    invasivi, bloccano": il viale ora è tutto libero) ──
         for (let z = PZ.ZH - 8; z >= PZ.ZC + PZ.RC + 3; z -= 6) [-7.7, 7.7].forEach((x) => lampi.push([x, z]));
 
         // ── LA PIAZZA ROTONDA: la fontana, l'obelisco di Nero Marquina con le volpi d'oro, in cima il faro sempre acceso ──
@@ -4458,7 +4678,7 @@
 
         // ── I PERGOLATI: colonne di marmo, travi di noce, e sotto un salotto all'aperto ──
         const tapTex = texCanvas(1024, 1280, (g, w, h) => disegnaTappeto(g, w, h));
-        [-31, 31].forEach((cx) => {
+        [-40, 40].forEach((cx) => {                                    // (9/12 sera) da ±31 a ±40: a ovest ora c'è il Muro del Regno
           const cz = PZ.ZH - 20, W = 10, D = 7, H = 3.4;
           [[-W / 2, -D / 2], [0, -D / 2], [W / 2, -D / 2], [-W / 2, D / 2], [0, D / 2], [W / 2, D / 2]].forEach(([dx, dz]) => {
             const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, H, 24), marmoT); c.position.set(cx + dx, H / 2, cz + dz); scene.add(c); colliders.push(c);
@@ -4474,6 +4694,136 @@
           arredo('CoffeeTable_01', cx, 0, cz, Math.PI / 2, 1); coll(0.97, 0.5, 1.54, cx, 0.25, cz);
           lampi.push([cx - 6.6, cz + 4.6], [cx + 6.6, cz + 4.6]);
         });
+
+        // ── IL MURO DEL REGNO (9/12): a ovest del viale, 25 m indietro, rivolto verso la piazza. Nero Marquina con le lesene d'oro,
+        //    cinque nicchie (Ash, il re, al centro e più grande): in alto l'NFT vero, sotto la variante nuova del sito, la targa
+        //    d'ottone in basso, il fregio sulla trabeazione in cima. Di giorno li illumina il cielo; di notte si accendono come le lanterne. ──
+        const muroRegno = (() => {
+          // 9/12 sera, su richiesta: in ogni nicchia l'NFT VERO in alto e la variante nuova sotto, GRANDI tutte e due (larghe uguali).
+          // Le misure delle cornici sono quelle di quadro(): così le due opere si impilano senza toccarsi, e il muro cresce quanto serve.
+          const MX = -26, MZ = -30, SP = 0.8, LES = 0.7, BASE = 1.62, GAP = 0.5;      // (9/12 sera) era a -18/-25: "troppo vicino"
+          const larg = (p) => (p.re ? 3.5 : 3.2);                                  // la nicchia
+          const largOpere = (p) => (p.re ? 2.5 : 2.3);                             // le due opere, Ash un po' più grande
+          const cornice = (h) => h + 2 * (0.035 + 0.008 * h) + 2 * (0.06 + 0.03 * h);
+          const misure = (p) => {
+            const w = largOpere(p), hv = w / 0.75, hn = w * 1240 / 874, Hv = cornice(hv), Hn = cornice(hn);
+            return { w, hv, hn, yv: BASE + Hv / 2, yd: BASE + Hv + GAP / 2, yn: BASE + Hv + GAP + Hn / 2, top: BASE + Hv + GAP + Hn };
+          };
+          const TOP = Math.max(...MURO.map((p) => misure(p).top));
+          const LT = MURO.reduce((s, p) => s + larg(p), 0) + LES * (MURO.length + 1);
+          const fx = MX + SP / 2;                                                  // la faccia del muro, verso est
+          const fw = LT - 0.6, fh = fw * 256 / 4096;                               // il fregio
+          const EB = TOP + 0.85, EH = fh + 0.3, HW = EB + EH;                      // la trabeazione sopra le lesene, e la cima
+          box(SP, HW, LT, MX, HW / 2, MZ, marmoNero, false, 1.4);
+          box(SP + 0.5, 0.5, LT + 0.5, MX + 0.05, 0.25, MZ, marmoNero, false, 1.4);         // lo zoccolo
+          box(SP + 0.52, 0.012, LT + 0.52, MX + 0.05, 0.506, MZ, gold);
+          box(SP + 1.0, 0.4, LT + 0.6, MX + 0.2, HW + 0.2, MZ, marmoNero, false, 1.4);     // la cornice in cima, sporge sulla trabeazione
+          box(SP + 1.02, 0.014, LT + 0.62, MX + 0.2, HW + 0.003, MZ, gold); box(SP + 1.02, 0.014, LT + 0.62, MX + 0.2, HW + 0.4, MZ, gold);
+          coll(SP + 0.6, HW + 0.6, LT + 0.6, MX + 0.05, (HW + 0.6) / 2, MZ);
+          ombre.push([MX + 0.5, MZ, 1.0, LT / 2 + 0.4, 0]);
+          // la trabeazione: una fascia continua SOPRA i capitelli (prima le lesene salivano davanti alla scritta e la tagliavano)
+          box(0.34, EH, LT, fx + 0.17, EB + EH / 2, MZ, marmoNero, false, 1.4);
+          box(0.37, 0.05, LT + 0.02, fx + 0.185, EB, MZ, gold); box(0.37, 0.05, LT + 0.02, fx + 0.185, HW - 0.02, MZ, gold);
+          const fregio = texCanvas(4096, 256, disegnaFregioRegno), FY = EB + EH / 2;
+          const fr = new THREE.Mesh(new THREE.PlaneGeometry(fw, fh), new THREE.MeshStandardMaterial({ map: fregio, emissive: 0xffffff, emissiveMap: fregio, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0.2, envMapIntensity: 0.6 }));
+          fr.rotation.y = Math.PI / 2; fr.position.set(fx + 0.343, FY, MZ); scene.add(fr);
+          // le lesene, dallo zoccolo alla trabeazione, con base e capitello d'oro e la luce che sale dal basso (di notte)
+          const lucePiede = new THREE.MeshBasicMaterial({ map: aloneTex, color: 0xffcf8a, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+          let z = MZ + LT / 2;
+          const lesena = (zl) => {
+            const H = EB - 0.5;
+            box(0.3, H, LES, fx + 0.15, 0.5 + H / 2, zl, marmoNero, false, 1.4);
+            box(0.36, 0.1, LES + 0.08, fx + 0.18, 0.55, zl, gold); box(0.36, 0.12, LES + 0.08, fx + 0.18, EB - 0.06, zl, gold);
+            box(0.006, H - 0.6, 0.02, fx + 0.303, 0.5 + H / 2, zl, gold);                       // il filo d'oro inciso
+            const pozza = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 6.4), lucePiede);           // la luce che risale la lesena
+            pozza.rotation.y = Math.PI / 2; pozza.position.set(fx + 0.31, 3.5, zl); scene.add(pozza);
+          };
+          const quadri = [], placche = [];
+          const stellaMat = new THREE.MeshBasicMaterial({ map: texCanvas(256, 256, (g, w) => { g.shadowColor = 'rgba(255, 210, 120, 0.9)'; g.shadowBlur = 30; stellaOro(g, w / 2, w / 2, w * 0.36, '#F3D58C'); }), transparent: true, depthWrite: false, fog: false });
+          const etichetta = (p) => p.nome.toUpperCase() + ' · ' + p.ruolo + (p.genesi ? ' · Genesis ' + NUM(p.genesi) : '') + ' — click to read';
+          MURO.forEach((p) => {
+            lesena(z - LES / 2); z -= LES;
+            const L = larg(p), zc = z - L / 2; z -= L;
+            const m = misure(p);
+            // la nicchia: un pannello nero opaco dietro le due opere
+            const n0 = BASE - 0.15, n1 = m.top + 0.95;
+            box(0.014, n1 - n0, L - 0.1, fx - 0.003, (n0 + n1) / 2, zc, neroOpaco);
+            // SOTTO: la variante nuova (il ritratto ufficiale del sito), clic = la scheda col racconto
+            const tela = texCanvas(960, 1280, (g, w, hh) => disegnaRitratto(g, w, hh, null));
+            let im = null, imN = null;
+            const apri = () => {
+              const c = document.createElement('canvas'); c.width = 2400; c.height = 1500;
+              disegnaSchedaEroe(c.getContext('2d'), 2400, 1500, p, im);
+              apriImmagine(p.nome + ' · The Wall of the Realm', c);
+            };
+            const st = () => statoEroe(p);
+            const qv = quadro({ tex: tela, x: fx + 0.03, y: m.yv, z: zc, ry: Math.PI / 2, h: m.hv, aspect: 0.75, luce: false, filo: false, targa: false, azione: apri, etichetta: etichetta(p) });
+            caricaImg('assets/characters/portraits/' + p.foto).then((img) => {
+              if (!viva()) return;
+              im = img; disegnaRitratto(tela.image.getContext('2d'), 960, 1280, img, p.fuoco); tela.needsUpdate = true;
+            }).catch(() => {});
+            // SOPRA: l'NFT vero, intero e senza tagli, con la lampada da quadro; clic = l'opera a tutto schermo (zoom e Download)
+            const telaN = texCanvas(874, 1240, (g, w, hh) => { g.fillStyle = '#0d0b09'; g.fillRect(0, 0, w, hh); });
+            const titoloN = p.nome + (p.genesi ? ' · Genesis ' + NUM(p.genesi) : '') + ' · The original NFT';
+            const apriN = () => {
+              if (!imN) { hintTemp('The artwork is still loading…', 1800); return; }
+              const c = document.createElement('canvas'); c.width = imN.naturalWidth; c.height = imN.naturalHeight;
+              c.getContext('2d').drawImage(imN, 0, 0); apriImmagine(titoloN, c);
+            };
+            const qn = quadro({ tex: telaN, x: fx + 0.03, y: m.yn, z: zc, ry: Math.PI / 2, h: m.hn, aspect: 874 / 1240, luce: true, filo: false, targa: false,
+              azione: apriN, etichetta: titoloN.toUpperCase() + ' — click to view' });
+            caricaImg('assets/nft/hd/' + p.nft + '.webp').then((img) => {
+              if (!viva()) return;
+              imN = img; const g = telaN.image.getContext('2d'); g.drawImage(img, 0, 0, 874, 1240); telaN.needsUpdate = true;
+            }).catch(() => {});
+            // la targhetta d'ottone fra le due: "Genesis #NNN · The original NFT"
+            const dw = m.w * 0.86, dt = texCanvas(2048, 256, (g, w, hh) => disegnaDidascaliaNft(g, w, hh, p));
+            const dm = new THREE.MeshStandardMaterial({ map: dt, emissive: 0xffffff, emissiveMap: dt, emissiveIntensity: 0.16, metalness: 0.55, roughness: 0.42, envMapIntensity: 1.1 });
+            const did = new THREE.Mesh(new THREE.BoxGeometry(0.03, dw / 8, dw), [dm, gold, gold, gold, gold, gold]);
+            did.position.set(fx + 0.035, m.yd, zc); scene.add(did);
+            did.userData.azione = apriN; did.userData.etichetta = titoloN.toUpperCase() + ' — click to view'; exhibits.push(did);
+            // la targa d'ottone in basso: nome, ruolo, casato, la frase
+            const pt = texCanvas(2048, 640, (g, w, hh) => disegnaPlaccaEroe(g, w, hh, p));
+            const pm = new THREE.MeshStandardMaterial({ map: pt, emissive: 0xffffff, emissiveMap: pt, emissiveIntensity: 0.16, metalness: 0.55, roughness: 0.42, envMapIntensity: 1.1 });
+            const tg = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.84, 2.7), [pm, gold, gold, gold, gold, gold]);
+            tg.position.set(fx + 0.04, 0.98, zc); scene.add(tg);
+            tg.userData.azione = apri; tg.userData.etichetta = etichetta(p); exhibits.push(tg);
+            let stella = null;
+            if (p.genesi) {                                                          // la stella sopra l'NFT: accesa se la sua villa è nel club (o è la tua)
+              stella = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), stellaMat);
+              stella.rotation.y = Math.PI / 2; stella.position.set(fx + 0.07, m.top + 0.5, zc); stella.renderOrder = 2; scene.add(stella);
+              stella.visible = !!(st() && st().tipo);
+            }
+            quadri.push(qv, qn); placche.push({ p, pt, st, tg, stella });
+          });
+          lesena(z - LES / 2);
+          // di notte: le opere più accese, le lesene illuminate dal basso, una luce calda davanti al muro (più alta: il muro è cresciuto)
+          const luceMuro = addPt(fx + 7.5, 6.2, MZ, 0xffd6a8, 2.6, 32), iMuro = luceMuro.intensity;
+          anims.push(() => {
+            const n = cielo.U.uNotte.value;
+            luceMuro.intensity = iMuro * (0.12 + 0.88 * n);
+            lucePiede.opacity = 0.06 + 0.42 * n;
+            fr.material.emissiveIntensity = 0.3 + 0.35 * n;
+            quadri.forEach((q) => { const mm = q && q.mat; if (mm) mm.emissiveIntensity = 0.48 + 0.4 * n; });
+          });
+          // quando arrivano i dati veri del club (chi ha firmato) le targhe si riscrivono
+          const ridisegna = () => placche.forEach(({ p, pt, st, tg, stella }) => {
+            disegnaPlaccaEroe(pt.image.getContext('2d'), 2048, 640, p); pt.needsUpdate = true;
+            if (stella) stella.visible = !!(st() && st().tipo);
+            tg.userData.etichetta = etichetta(p);
+          });
+          return { ridisegna };
+        })();
+        // la stella sopra le lanterne delle ville degli eroi del regno (Ash, Nyv, Rey, Zephyr): si vede da tutta la piazza
+        {
+          const sm = new THREE.MeshBasicMaterial({ map: texCanvas(256, 256, (g, w) => { g.shadowColor = 'rgba(255, 210, 120, 0.9)'; g.shadowBlur = 26; stellaOro(g, w / 2, w / 2, w * 0.34, '#F3D58C'); }), transparent: true, depthWrite: false, fog: false });
+          const stelle = [];
+          EROI.forEach((p, id) => {
+            const l = PZ.luce(id); if (!l) return;
+            const s = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), sm); s.position.set(l.x, 1.7, l.z); s.renderOrder = 3; scene.add(s); stelle.push(s);
+          });
+          anims.push(() => stelle.forEach((s) => s.quaternion.copy(camera.quaternion)));
+        }
 
         // ── IL PALCO DELLA SERATA, in fondo: largo 28 m, tre gradini per salirci, due torri coi fari, dietro solo il cielo ──
         const palcoAzione = () => hintTemp('THE EVENING STAGE · the date of the next evening will be posted on the notice board', 3800);
@@ -4584,9 +4934,9 @@
           { n: 1, x: -5.92, y: 0.951, z: Z1 - 0.32, ry: 0.35, posa: 'piatta' },                 // sulla console accanto al libro, vicino alla porta
           { n: 2, x: -51.75, y: PZ.GIARDINI.h + 0.006, z: -50.3, ry: -0.5, posa: 'piatta' },    // ai piedi del sasso col muschio, giardino ovest
           { n: 3, x: 5.92 * Math.sin(-0.5), y: 0.684, z: PZ.ZC + 5.92 * Math.cos(-0.5), ry: -0.5 + Math.PI / 2, posa: 'piatta' },   // sul bordo della fontana
-          { n: 4, x: -30.85, y: 0.527, z: -32.2, ry: 1.1, posa: 'piatta' },                    // sul tavolino del pergolato ovest
+          { n: 4, x: -39.85, y: 0.527, z: -32.2, ry: 1.1, posa: 'piatta' },                    // sul tavolino del pergolato ovest
           { n: 5, x: -58.6, y: 0.482, z: -111.6, ry: Math.PI / 2 + 0.15, posa: 'piatta' },     // sulla panca della balaustra, in fondo a nord-ovest
-          { n: 6, x: -4.09, y: 0.312, z: -38, ry: 0.04, posa: 'piatta' },                      // sul bordo del canale, lungo il viale
+          { n: 6, x: -24.75, y: 0.006, z: -30.45, ry: 0.3, posa: 'piatta' },                   // ai piedi del Muro del Regno, sotto Ash (i canali non ci sono più)
           { n: 7, x: 31.95, y: 0.482, z: -55.32, ry: Math.PI / 6 + 0.2, posa: 'piatta' },      // sulla panca del braciere a est, vicino alla fontana
           { n: 8, x: X0 + 0.845, y: 2.0, z: 0.75, ry: Math.PI / 2, posa: 'appoggiata' },        // sulla mensola del camino
           { n: 9, x: 50.0, y: PZ.GIARDINI.h + 0.006, z: -82.9, ry: 2.0, posa: 'piatta' },       // fra gli alberi del giardino est
@@ -4879,6 +5229,7 @@
           disegnaMembri(membriTex.image.getContext('2d'), 3072, 1360); membriTex.needsUpdate = true;
           disegnaBacheca(bachecaTex.image.getContext('2d'), 1600, 1040); bachecaTex.needsUpdate = true;
           luci400.colora();
+          muroRegno.ridisegna();
         };
         caricaClub().then((j) => { if (j && renderer && ridisegnaTarga) ridisegnaTarga(); });
         avviaFuoco();
